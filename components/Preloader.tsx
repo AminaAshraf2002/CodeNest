@@ -3,14 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 
-const GESTURE_EVENTS = [
-  "pointerdown",
-  "mousedown",
-  "click",
-  "keydown",
-  "touchstart",
-] as const;
-
 export default function Preloader() {
   const [isVisible, setIsVisible] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -32,104 +24,120 @@ export default function Preloader() {
     document.body.style.overflow = "hidden";
 
     const video = videoRef.current;
-    let gestureActive = false;
     let fallbackTimer: NodeJS.Timeout | null = null;
     let guardTimer: NodeJS.Timeout | null = null;
 
-    const removeGestureListeners = () => {
-      if (!gestureActive) return;
-      gestureActive = false;
-      GESTURE_EVENTS.forEach((evt) => {
-        window.removeEventListener(evt, handleFirstGesture);
-      });
-    };
+    // Preloader finishes with bottom-to-top slide curtain animation
+    const handleExit = () => {
+      if (hasExitedRef.current) return;
+      hasExitedRef.current = true;
 
-    const handleFirstGesture = () => {
-      if (videoRef.current && !hasExitedRef.current) {
-        videoRef.current.muted = false;
-        videoRef.current.volume = 1;
-      }
-      removeGestureListeners();
-    };
+      // Start hero animations synchronously as the curtain begins sliding up
+      window.dispatchEvent(new CustomEvent("preloader-transition-start"));
 
-    const handlePlaying = () => {
-      if (fallbackTimer) {
-        clearTimeout(fallbackTimer);
-        fallbackTimer = null;
-      }
-      const vid = videoRef.current;
-      const duration =
-        vid && vid.duration && !isNaN(vid.duration) ? vid.duration : 4.2;
-      guardTimer = setTimeout(() => {
-        handleExit();
-      }, (duration + 2) * 1000);
-    };
-
-    // Pause handler must not restart the video at its natural end
-    const handlePause = () => {
-      const vid = videoRef.current;
-      if (!vid || hasExitedRef.current) return;
-      if (vid.ended || vid.currentTime >= vid.duration - 0.15) {
+      if (!containerRef.current) {
+        document.body.style.overflow = "";
+        setIsVisible(false);
         return;
       }
-      vid.play().catch(() => {});
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          document.body.style.overflow = "";
+          setIsVisible(false);
+        },
+      });
+
+      // 1. Video soft scale and fade
+      if (videoRef.current) {
+        tl.to(
+          videoRef.current,
+          {
+            scale: 1.05,
+            opacity: 0,
+            duration: 0.45,
+            ease: "power2.out",
+          },
+          0
+        );
+      }
+
+      // 2. Bottom to top curtain slide reveal (slides up out of view smoothly)
+      tl.to(
+        containerRef.current,
+        {
+          yPercent: -100,
+          duration: 0.85,
+          ease: "power4.inOut",
+        },
+        0.05
+      );
     };
 
     if (video) {
+      // 100% silent - no audio, sound completely removed
+      video.muted = true;
+      video.defaultMuted = true;
+      video.volume = 0;
       video.playbackRate = 1.0;
       video.playsInline = true;
       video.loop = false;
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+      video.setAttribute("x5-playsinline", "");
 
-      video.addEventListener("pause", handlePause);
+      const startPlay = () => {
+        if (!video || hasExitedRef.current) return;
+        video.muted = true;
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            // If autoplay is still deferred, try again on touch
+            const retry = () => {
+              if (video && !hasExitedRef.current) {
+                video.play().catch(() => {});
+              }
+              window.removeEventListener("touchstart", retry);
+            };
+            window.addEventListener("touchstart", retry, { once: true, passive: true });
+          });
+        }
+      };
+
+      startPlay();
+      video.addEventListener("canplay", startPlay, { once: true });
+      video.addEventListener("loadeddata", startPlay, { once: true });
+
+      // Handle video playing duration guard
+      const handlePlaying = () => {
+        const vid = videoRef.current;
+        const duration =
+          vid && vid.duration && !isNaN(vid.duration) ? vid.duration : 4.0;
+        guardTimer = setTimeout(() => {
+          handleExit();
+        }, (duration + 0.5) * 1000);
+      };
+
       video.addEventListener("playing", handlePlaying, { once: true });
 
-      // 8s fallback timer only in case the video never starts
+      // Anti-stuck safety timer: under no circumstance will user be stuck for more than 4.5s
       fallbackTimer = setTimeout(() => {
         handleExit();
-      }, 8000);
-
-      // Try sound first: set muted=false and call play()
-      video.muted = false;
-      const playPromise = video.play();
-
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // If rejected by autoplay policy, set muted=true and call play() again so it starts at once
-          if (videoRef.current && !hasExitedRef.current) {
-            videoRef.current.muted = true;
-            videoRef.current.play().catch(() => {});
-
-            // While muted, listen for the first pointerdown, mousedown, click, keydown or touchstart
-            gestureActive = true;
-            GESTURE_EVENTS.forEach((evt) => {
-              window.addEventListener(evt, handleFirstGesture, {
-                once: true,
-                passive: true,
-              });
-            });
-          }
-        });
-      }
+      }, 4500);
+    } else {
+      handleExit();
     }
 
     return () => {
       if (fallbackTimer) clearTimeout(fallbackTimer);
       if (guardTimer) clearTimeout(guardTimer);
-      if (video) {
-        video.removeEventListener("pause", handlePause);
-        video.removeEventListener("playing", handlePlaying);
-      }
-      removeGestureListeners();
       document.body.style.overflow = "";
     };
   }, []);
 
-  // Preloader finishes when the video ends (onEnded) with bottom-to-top slide curtain animation
-  const handleExit = () => {
+  const handleManualExit = () => {
     if (hasExitedRef.current) return;
     hasExitedRef.current = true;
-
-    // Start hero animations synchronously as the curtain begins sliding up
     window.dispatchEvent(new CustomEvent("preloader-transition-start"));
 
     if (!containerRef.current) {
@@ -138,37 +146,15 @@ export default function Preloader() {
       return;
     }
 
-    const tl = gsap.timeline({
+    gsap.to(containerRef.current, {
+      yPercent: -100,
+      duration: 0.85,
+      ease: "power4.inOut",
       onComplete: () => {
         document.body.style.overflow = "";
         setIsVisible(false);
       },
     });
-
-    // 1. Video soft scale and fade
-    if (videoRef.current) {
-      tl.to(
-        videoRef.current,
-        {
-          scale: 1.06,
-          opacity: 0,
-          duration: 0.55,
-          ease: "power2.out",
-        },
-        0
-      );
-    }
-
-    // 2. Bottom to top curtain slide reveal (slides up out of view)
-    tl.to(
-      containerRef.current,
-      {
-        yPercent: -100,
-        duration: 0.85,
-        ease: "power4.inOut",
-      },
-      0.08
-    );
   };
 
   if (!isVisible) return null;
@@ -181,20 +167,36 @@ export default function Preloader() {
       aria-label="CodeNest Loading Experience"
       aria-modal="true"
     >
+      <style>{`
+        video::-webkit-media-controls { display: none !important; opacity: 0 !important; }
+        video::-webkit-media-controls-start-playback-button { display: none !important; opacity: 0 !important; }
+        video::-webkit-media-controls-play-button { display: none !important; opacity: 0 !important; }
+        video::-webkit-media-controls-panel { display: none !important; opacity: 0 !important; }
+        video::-webkit-media-controls-enclosure { display: none !important; opacity: 0 !important; }
+      `}</style>
+
       {/* Zoomed out video container: perfectly centered, responsive, no edge cropping */}
-      <div className="relative w-full h-full max-w-[85vw] md:max-w-[78vw] lg:max-w-[72vw] xl:max-w-[65vw] max-h-[65vh] md:max-h-[70vh] flex items-center justify-center p-4 sm:p-6">
+      <div className="relative w-full h-full max-w-[85vw] md:max-w-[78vw] lg:max-w-[72vw] xl:max-w-[65vw] max-h-[65vh] md:max-h-[70vh] flex items-center justify-center p-4 sm:p-6 pointer-events-none">
         <video
           ref={videoRef}
           src="/motion.mp4"
           autoPlay
+          muted
           playsInline
           preload="auto"
           controls={false}
-          controlsList="nodownload noplaybackrate"
+          controlsList="nodownload noplaybackrate nofullscreen noremoteplayback"
           disablePictureInPicture
-          onEnded={handleExit}
+          disableRemotePlayback
+          onEnded={handleManualExit}
+          onTimeUpdate={(e) => {
+            const v = e.currentTarget;
+            if (v.duration && v.currentTime >= v.duration - 0.12) {
+              handleManualExit();
+            }
+          }}
           onError={() => {
-            setTimeout(handleExit, 800);
+            setTimeout(handleManualExit, 500);
           }}
           className="w-full h-full object-contain pointer-events-none select-none"
         />
