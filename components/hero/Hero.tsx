@@ -9,7 +9,6 @@ import React, {
 } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { barlowCondensed } from "@/lib/fonts";
@@ -76,10 +75,16 @@ export default function Hero() {
 
   const onCanvasReady = useCallback(() => {
     setIsReady(true);
+    // Recalculate scroll positions once the canvas/layout has settled
+    setTimeout(() => ScrollTrigger.refresh(), 150);
   }, []);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+
+    // Mobile: ignore address-bar resize jumps that break scroll scrubbing
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    const isMobile = window.matchMedia("(max-width: 1023px)").matches;
 
     const section = sectionRef.current;
     const sticky = stickyRef.current;
@@ -140,7 +145,7 @@ export default function Hero() {
     window.addEventListener("preloader-transition-start", triggerEntrance, { once: true });
     const fallbackTimer = setTimeout(triggerEntrance, 2000);
 
-    // 2. Master Scrub Timeline across 500vh
+    // 2. Master Scrub Timeline across the full section height
     const scrubTl = gsap.timeline({ defaults: { ease: "none" } });
 
     // Scene 1 (0% -> 30%):
@@ -234,13 +239,18 @@ export default function Hero() {
       );
     }
 
-    // 3. Pinned ScrollTrigger with scrub
+    // 3. ScrollTrigger with scrub
+    //    Desktop: GSAP pins the sticky container (unchanged).
+    //    Mobile/tablet: CSS `sticky` already pins it, so GSAP pin is disabled
+    //    (double pinning breaks when the mobile address bar resizes).
     const st = ScrollTrigger.create({
       trigger: section,
       start: "top top",
-      end: "bottom bottom",
+      // Mobile: fixed scroll distance (2 screens) so every scene gets room.
+      // Desktop: unchanged.
+      end: isMobile ? "+=200%" : "bottom bottom",
       pin: sticky,
-      scrub: 1,
+      scrub: isMobile ? 0.8 : 1,
       animation: scrubTl,
       anticipatePin: 1,
       invalidateOnRefresh: true,
@@ -311,7 +321,6 @@ export default function Hero() {
 
   const stats = useMemo(
     () => [
-    
       { num: "24 hrs", label: "Reply time on every enquiry" },
     ],
     []
@@ -320,8 +329,8 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[#050505]"
-      style={{ height: "175vh", isolation: "isolate" }}
+      className="relative w-full bg-[#050505] lg:h-[175vh]"
+      style={{ isolation: "isolate" }}
     >
       {/* Custom "+" Crosshair (Desktop Only) */}
       <div
@@ -335,7 +344,7 @@ export default function Hero() {
       {/* Pinned Compact Viewport Container (Fits cleanly below navbar with no cutoffs) */}
       <div
         ref={stickyRef}
-        className="sticky top-0 w-full overflow-hidden bg-[#050505] text-[#F5F3FA]"
+        className="relative lg:sticky lg:top-0 w-full overflow-hidden bg-[#050505] text-[#F5F3FA]"
         style={{ height: "calc(100svh - 5rem)", minHeight: "calc(100svh - 5rem)" }}
       >
         {/* Layer z0: Three.js WebGL Image Sequence Canvas */}
@@ -436,10 +445,9 @@ export default function Hero() {
                 {/* Single-Line Headline in AgencyStatement font (Barlow Condensed 900 Italic) */}
                 <h1
                   ref={headline1Ref}
-                  className={`uppercase select-none tracking-tight ${barlowCondensed.className}`}
+                  className={`uppercase select-none tracking-tight [font-size:clamp(1.3rem,6.4vw,2.6rem)] lg:[font-size:clamp(1.05rem,3.8vw,3.2rem)] ${barlowCondensed.className}`}
                   style={{
                     ...AGENCY_STATEMENT_FONT,
-                    fontSize: "clamp(1.05rem, 3.8vw, 3.2rem)",
                     letterSpacing: "-0.01em",
                     lineHeight: 1.1,
                     color: "#D0CED6",
@@ -456,10 +464,9 @@ export default function Hero() {
               {/* Right Column: Small Paragraph */}
               <p
                 ref={desc1Ref}
-                className="block max-w-sm lg:max-w-[13.75rem] text-left lg:text-right text-[#888895] leading-relaxed pt-1 lg:pt-2"
+                className="block max-w-sm lg:max-w-[13.75rem] text-left lg:text-right text-[#888895] leading-relaxed pt-1 lg:pt-2 text-[0.9rem] sm:text-[0.95rem] lg:text-[0.75rem]"
                 style={{
                   ...INTER_400,
-                  fontSize: "0.75rem",
                   lineHeight: 1.6,
                 }}
               >
@@ -478,12 +485,12 @@ export default function Hero() {
               {/* Stats: 2x2 Grid on Mobile, 4 Columns on Tablet & Desktop */}
               <div
                 ref={bottomStatsRef}
-                className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 lg:gap-10"
+                className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-3 sm:gap-6 lg:gap-10"
               >
                 {stats.map((s) => (
                   <div key={s.label}>
                     <div
-                      className="text-2xl sm:text-3xl text-[#F5F3FA]"
+                      className="text-3xl sm:text-3xl text-[#F5F3FA]"
                       style={SPACE_GROTESK_500}
                     >
                       {s.num}
@@ -502,7 +509,7 @@ export default function Hero() {
               <Link
                 ref={ctaBtn1Ref}
                 href="/contact"
-                className="group inline-flex items-center justify-center gap-2.5 px-6 py-3 min-h-[44px] border border-white/25 text-[#F5F3FA] text-xs uppercase tracking-wider backdrop-blur-md bg-white/[0.03] hover:border-[#9BB835] hover:text-[#9BB835] hover:shadow-[0_0_24px_rgba(155,184,53,0.3)] transition-all duration-300 w-full sm:w-auto self-start sm:self-auto cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2.5 px-6 py-3 min-h-[48px] sm:min-h-[44px] border border-white/25 text-[#F5F3FA] text-xs uppercase tracking-wider backdrop-blur-md bg-white/[0.03] hover:border-[#9BB835] hover:text-[#9BB835] hover:shadow-[0_0_24px_rgba(155,184,53,0.3)] transition-all duration-300 w-full sm:w-auto self-start sm:self-auto cursor-pointer"
                 style={INTER_400}
               >
                 <span>Let&apos;s Build Together</span>
@@ -529,10 +536,9 @@ export default function Hero() {
               className="max-w-xl xl:max-w-2xl flex flex-col items-start my-auto"
             >
               <h2
-                className={`uppercase tracking-tight mb-4 sm:mb-6 pr-4 ${barlowCondensed.className}`}
+                className={`uppercase tracking-tight mb-4 sm:mb-6 pr-4 [font-size:clamp(1.6rem,7.5vw,2.75rem)] lg:[font-size:clamp(1.5rem,3.2vw,4rem)] ${barlowCondensed.className}`}
                 style={{
                   ...AGENCY_STATEMENT_FONT,
-                  fontSize: "clamp(1.5rem, 3.2vw, 4rem)",
                   lineHeight: 1.02,
                   letterSpacing: "-0.01em",
                   color: "#D0CED6",
@@ -546,7 +552,7 @@ export default function Hero() {
               </h2>
 
               <p
-                className="text-xs sm:text-base text-[#888895] max-w-md leading-relaxed mb-4 sm:mb-6"
+                className="text-sm sm:text-base text-[#888895] max-w-md leading-relaxed mb-4 sm:mb-6"
                 style={INTER_400}
               >
                 We build high-performance Next.js web applications, custom e-commerce stores,
@@ -566,7 +572,7 @@ export default function Hero() {
             {/* Bottom-Right 3 Image Cards */}
             <div
               ref={scene2CardsRef}
-              className="self-end flex flex-wrap sm:flex-nowrap gap-2.5 sm:gap-4 max-w-full sm:max-w-xl"
+              className="self-end grid grid-cols-3 gap-2 w-full sm:w-auto sm:flex sm:flex-nowrap sm:gap-4 sm:max-w-xl"
             >
               {[
                 {
@@ -594,7 +600,7 @@ export default function Hero() {
                 <Link
                   key={card.id}
                   href={card.href}
-                  className="p-2 sm:p-3 w-[7.8rem] sm:w-[10.625rem] bg-[#050505]/85 backdrop-blur-md border border-white/15 hover:border-[#9BB835]/70 transition-all cursor-pointer group shadow-lg flex flex-col justify-between"
+                  className="p-2 sm:p-3 w-full sm:w-[10.625rem] min-w-0 bg-[#050505]/85 backdrop-blur-md border border-white/15 hover:border-[#9BB835]/70 transition-all cursor-pointer group shadow-lg flex flex-col justify-between"
                 >
                   {/* Clean, clear thumbnail without black shadow or gradient overlay */}
                   <div className="relative w-full h-14 sm:h-16 mb-1.5 sm:mb-2 overflow-hidden bg-black/60 border border-white/5">
@@ -611,7 +617,7 @@ export default function Hero() {
                       className="text-[8.5px] sm:text-[9.5px] uppercase tracking-wider text-[#888895] group-hover:text-[#9BB835] transition-colors"
                       style={INTER_400}
                     >
-                      {card.id} // {card.category}
+                      {card.id}<span className="hidden sm:inline"> // {card.category}</span>
                     </span>
                     <span className="text-xs text-[#888895] group-hover:text-[#9BB835] group-hover:translate-x-0.5 transition-all">
                       ↗

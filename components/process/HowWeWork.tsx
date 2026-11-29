@@ -149,28 +149,68 @@ export default function HowWeWork() {
       <style>{`
         @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap");
 
-        .hww-section { padding: 6rem 1.25rem; }
+        .hww-section { padding: 4rem 1.25rem; }
         @media (min-width: 640px)  { .hww-section { padding: 7rem 2rem; } }
         @media (min-width: 1024px) { .hww-section { padding: 8rem 3.5rem; } }
 
         .hww-grid {
           display: grid;
           grid-template-columns: minmax(0, 1fr);
-          gap: 3rem;
+          gap: 2.25rem;
           align-items: start;
           width: 100%;
           max-width: 80rem;
-          margin: 0 auto 4rem;
+          margin: 0 auto 2.5rem;
           position: relative;
           z-index: 10;
         }
+        @media (min-width: 640px) {
+          .hww-grid { gap: 3rem; margin: 0 auto 3rem; }
+        }
         @media (min-width: 1024px) {
-          .hww-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 4rem; }
+          .hww-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 4rem; margin: 0 auto 4rem; }
         }
 
-        .hww-row-title { font-size: 0.9375rem; }
+        .hww-intro-p {
+          font-size: 0.875rem;
+          line-height: 1.6;
+          margin-bottom: 1.5rem;
+        }
+        @media (min-width: 640px) {
+          .hww-intro-p {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 2.25rem;
+          }
+        }
+
+        .hww-row-title { font-size: 0.8125rem; }
+        @media (min-width: 480px)  { .hww-row-title { font-size: 0.9375rem; } }
         @media (min-width: 640px)  { .hww-row-title { font-size: 1.0625rem; } }
         @media (min-width: 1024px) { .hww-row-title { font-size: 1.25rem; } }
+
+        .hww-row-num { font-size: 0.8125rem; }
+        @media (min-width: 640px)  { .hww-row-num { font-size: 0.9375rem; } }
+
+        .hww-row-icon-box {
+          width: 2.125rem;
+          height: 2.125rem;
+        }
+        @media (min-width: 640px) {
+          .hww-row-icon-box {
+            width: 2.5rem;
+            height: 2.5rem;
+          }
+        }
+
+        .hww-row-icon-svg {
+          font-size: 0.8125rem;
+        }
+        @media (min-width: 640px) {
+          .hww-row-icon-svg {
+            font-size: 0.9375rem;
+          }
+        }
 
         @media (max-width: 520px) {
           .hww-milestone-pill { display: none !important; }
@@ -303,7 +343,7 @@ export default function HowWeWork() {
                   ...FONT,
                   fontWeight: 800,
                   textTransform: "uppercase",
-                  fontSize: "clamp(3.2rem, 7.2vw, 5.8rem)",
+                  fontSize: "clamp(2.1rem, 7.5vw, 5.8rem)",
                   letterSpacing: "-0.03em",
                 }}
               >
@@ -312,8 +352,8 @@ export default function HowWeWork() {
 
               <svg
                 style={{
-                  width: "clamp(48px, 6vw, 80px)",
-                  height: "clamp(48px, 6vw, 80px)",
+                  width: "clamp(32px, 5.5vw, 80px)",
+                  height: "clamp(32px, 5.5vw, 80px)",
                   flexShrink: 0,
                   color: "#fff",
                 }}
@@ -337,7 +377,7 @@ export default function HowWeWork() {
                 fontWeight: 800,
                 textTransform: "uppercase",
                 marginTop: 8,
-                fontSize: "clamp(3.2rem, 7.2vw, 5.8rem)",
+                fontSize: "clamp(2.1rem, 7.5vw, 5.8rem)",
                 letterSpacing: "-0.03em",
               }}
             >
@@ -350,12 +390,10 @@ export default function HowWeWork() {
         <div style={{ width: "100%", minWidth: 0 }}>
           <p
             ref={introRef}
+            className="hww-intro-p"
             style={{
               ...FONT,
-              marginBottom: "2.25rem",
               maxWidth: "27.5rem",
-              fontSize: "1rem",
-              lineHeight: 1.7,
               color: "#c0c3ce",
               fontWeight: 300,
               letterSpacing: "0.02em",
@@ -396,11 +434,11 @@ export default function HowWeWork() {
                 >
                   {/* Number */}
                   <span
+                    className="hww-row-num"
                     style={{
                       ...FONT,
                       width: "1.875rem",
                       flexShrink: 0,
-                      fontSize: "0.9375rem",
                       color: isActive ? "rgba(255,255,255,0.6)" : "rgba(255,255,255,0.35)",
                       transition: "color 0.2s ease",
                     }}
@@ -424,10 +462,9 @@ export default function HowWeWork() {
 
                   {/* Icon: pushed to the right margin */}
                   <span
+                    className="hww-row-icon-box"
                     style={{
                       marginLeft: "auto",
-                      width: "2.5rem",
-                      height: "2.5rem",
                       flexShrink: 0,
                       display: "flex",
                       alignItems: "center",
@@ -441,7 +478,7 @@ export default function HowWeWork() {
                       transition: "all 0.2s ease",
                     }}
                   >
-                    <RowIcon className="text-white" style={{ fontSize: "0.9375rem" }} />
+                    <RowIcon className="text-white hww-row-icon-svg" />
                   </span>
 
                   {/* Milestone pill on the active row (sits left of the icon) */}
@@ -477,67 +514,64 @@ export default function HowWeWork() {
       {/* 3. BOTTOM CONTACT CAPSULE */}
       <div
         ref={bottomBarRef}
-        style={{
-          position: "relative",
-          zIndex: 10,
-          width: "100%",
-          display: "flex",
-          justifyContent: "center",
-          marginTop: "1.5rem",
-        }}
+        className="relative z-10 w-full flex justify-center mt-6 px-4 sm:px-6"
       >
         <div
+          className="w-full sm:w-auto max-w-full p-3 sm:py-2.5 sm:px-6 rounded-2xl border border-white/20 bg-white/[0.04] backdrop-blur-xl flex flex-wrap items-center justify-center gap-3 sm:gap-5"
           style={{
-            display: "inline-flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "1.25rem",
-            padding: "0.625rem 1.5rem",
-            borderRadius: "1rem",
-            border: "1px dashed rgba(255,255,255,0.2)",
-            background: "rgba(255,255,255,0.04)",
-            backdropFilter: "blur(20px)",
-            maxWidth: "100%",
+            borderStyle: "dashed",
           }}
         >
-          <Link
-            href="/contact"
-            style={{
-              ...FONT,
-              padding: "0.25rem 0.875rem",
-              borderRadius: "0.375rem",
-              background: "#fff",
-              color: "#000",
-              fontWeight: 600,
-              fontSize: "0.875rem",
-            }}
-          >
-            Get a Free Quote
-          </Link>
+          {/* Row 1 on mobile: Button + 3 Icons */}
+          <div className="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+            <Link
+              href="/contact"
+              style={FONT}
+              className="min-h-[44px] px-4 py-2 rounded-md bg-white text-black font-semibold [font-size:0.85rem] inline-flex items-center justify-center hover:scale-105 hover:bg-white/95 transition-all shrink-0 select-none shadow-md"
+            >
+              Get a Free Quote
+            </Link>
 
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.875rem",
-              color: "rgba(255,255,255,0.8)",
-            }}
-          >
-            <a href={SITE_CONFIG.whatsappLink} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-              <FaWhatsapp style={{ color: "#25D366", fontSize: "1rem" }} />
-            </a>
-            <a href={SITE_CONFIG.instagramLink} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <FaInstagram style={{ fontSize: "1rem" }} />
-            </a>
-            <a href={`mailto:${SITE_CONFIG.email}`} aria-label="Email">
-              <FaEnvelope style={{ fontSize: "1rem" }} />
-            </a>
+            <div className="flex items-center justify-center gap-2 text-white/80">
+              <a
+                href={SITE_CONFIG.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:text-white hover:scale-110 transition-all cursor-pointer"
+              >
+                <FaWhatsapp className="text-[#25D366] text-base" />
+              </a>
+              <a
+                href={SITE_CONFIG.instagramLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:text-white hover:scale-110 transition-all cursor-pointer"
+              >
+                <FaInstagram className="text-base" />
+              </a>
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                aria-label="Email"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:text-white hover:scale-110 transition-all cursor-pointer"
+              >
+                <FaEnvelope className="text-base" />
+              </a>
+            </div>
           </div>
 
-          <span style={{ width: 1, height: "0.875rem", background: "rgba(255,255,255,0.2)" }} />
+          {/* Row 2 on mobile: Horizontal Divider Line */}
+          <div className="w-full h-px bg-white/10 block sm:hidden" />
 
-          <span style={{ ...FONT, fontSize: "0.875rem", fontWeight: 500, color: "rgba(255,255,255,0.9)" }}>
+          {/* Vertical divider on desktop (640px and above) */}
+          <span className="hidden sm:block w-px h-3.5 bg-white/20" />
+
+          {/* CodeNest Studio label */}
+          <span
+            style={FONT}
+            className="text-white/90 [font-size:0.875rem] font-medium text-center w-full sm:w-auto"
+          >
             CodeNest Studio
           </span>
         </div>

@@ -107,7 +107,7 @@ export default function TechStackSection() {
     <section
       ref={sectionRef}
       id="tech-stack"
-      className="relative w-full py-24 sm:py-32 px-5 sm:px-8 lg:px-12 overflow-hidden select-none bg-[#050506]"
+      className="relative w-full pt-4 pb-14 sm:py-20 md:py-24 lg:py-32 px-4 sm:px-8 lg:px-12 overflow-hidden select-none bg-[#050506]"
     >
       <style>{`
         @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
@@ -186,12 +186,12 @@ export default function TechStackSection() {
           subtitlePrefix="Modern infrastructure chosen for"
           badgeText="SUB-SECOND"
           subtitleSuffix="speed & reliability"
-          className="mb-14 sm:mb-20"
-          underlineMarginBottom="3rem"
+          className="mb-10 sm:mb-14 lg:mb-20"
+          underlineMarginBottom="2.5rem"
         />
 
-        {/* 6 Glass Cards Grid in ServiceList Style */}
-        <div data-anim-stagger="fade-up" className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* 6 Glass Cards Grid in ServiceList Style: 2 per row on mobile */}
+        <div data-anim-stagger="fade-up" className="w-full grid grid-cols-1 min-[340px]:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 lg:gap-6">
           {TECH_ITEMS.map((item, idx) => {
             const isLeft = idx % 2 === 0;
             const dir = isLeft ? "to bottom right" : "to top left";
@@ -211,10 +211,9 @@ export default function TechStackSection() {
                 }}
                 onMouseMove={onCardMove}
                 onMouseLeave={onCardLeave}
-                className="group relative flex flex-col justify-between p-7 sm:p-8 rounded-xl overflow-hidden cursor-pointer"
+                className="group relative flex flex-col justify-between p-3 sm:p-5 lg:p-7 rounded-xl overflow-hidden cursor-pointer h-full min-h-[8.5rem] lg:min-h-[11.25rem]"
                 style={{
                   ...FONT,
-                  minHeight: "11.25rem",
                   willChange: "transform",
                   backgroundColor: "rgba(10, 10, 13, 0.78)",
                   background: fillGradient,
@@ -258,11 +257,10 @@ export default function TechStackSection() {
                   aria-hidden="true"
                   style={{
                     position: "absolute",
-                    right: "0.875rem",
-                    bottom: "0.625rem",
+                    right: "0.625rem",
+                    bottom: "0.5rem",
                     pointerEvents: "none",
                     opacity: 0.07,
-                    fontSize: "5.5rem",
                     color: "#D4D2DE",
                     transition: "opacity 0.3s ease, transform 0.4s ease",
                     lineHeight: 1,
@@ -270,7 +268,7 @@ export default function TechStackSection() {
                     alignItems: "center",
                     justifyContent: "center",
                   }}
-                  className="group-hover:opacity-18 group-hover:scale-105"
+                  className="group-hover:opacity-18 group-hover:scale-105 [font-size:2.75rem] sm:[font-size:3.75rem] lg:[font-size:5.5rem]"
                 >
                   <ItemIcon />
                 </div>
@@ -279,27 +277,27 @@ export default function TechStackSection() {
                 <div className="relative z-10 flex flex-col justify-between h-full">
                   <div>
                     {/* Top Row: Name + Star Accent */}
-                    <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center justify-between mb-1.5 sm:mb-2">
                       <h3
-                        className="text-lg sm:text-xl font-bold text-white tracking-tight group-hover:text-[#F5F3FA] transition-colors"
+                        className="[font-size:clamp(0.8rem,2.8vw,0.85rem)] sm:text-lg lg:text-xl font-bold text-white tracking-tight group-hover:text-[#F5F3FA] transition-colors leading-tight"
                         style={FONT}
                       >
                         {item.name}
                       </h3>
-                      <span className="text-olive-highlight font-mono text-xs opacity-70 group-hover:opacity-100 transition-opacity">
+                      <span className="text-olive-highlight font-mono text-[0.65rem] sm:text-xs opacity-70 group-hover:opacity-100 transition-opacity shrink-0 ml-1">
                         ✦
                       </span>
                     </div>
 
                     {/* Role Tag */}
                     <span
-                      className="text-[0.6875rem] font-mono uppercase tracking-wider text-white block mb-3 font-medium"
+                      className="[font-size:clamp(0.5rem,2vw,0.55rem)] sm:text-[0.625rem] lg:text-[0.6875rem] font-mono uppercase tracking-wider text-white block mb-1.5 sm:mb-2 lg:mb-3 font-medium truncate"
                     >
                       {item.role}
                     </span>
 
                     {/* Description */}
-                    <p className="text-xs sm:text-[0.8125rem] text-[#b8b8c2] leading-relaxed max-w-[85%] group-hover:text-white/90 transition-colors">
+                    <p className="[font-size:clamp(0.65rem,2.2vw,0.7rem)] sm:text-xs lg:text-[0.8125rem] text-[#b8b8c2] leading-snug sm:leading-relaxed max-w-full group-hover:text-white/90 transition-colors line-clamp-3 lg:line-clamp-none">
                       {item.desc}
                     </p>
                   </div>

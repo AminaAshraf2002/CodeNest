@@ -43,7 +43,8 @@ export default function PageHero3DCanvas({
         antialias: true,
         powerPreference: "high-performance",
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      const initialMaxPr = window.innerWidth < 1024 ? 1.5 : 2;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, initialMaxPr));
       renderer.setSize(container.clientWidth, container.clientHeight);
       renderer.setClearColor(0x000000, 0); // Transparent canvas background
     } catch (e) {
@@ -64,11 +65,12 @@ export default function PageHero3DCanvas({
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
 
     // 2. Interactive 3D Wave Particle Grid (Original first wave terrain)
-    // 64 x 64 = 4096 points
-    const gridCols = 64;
-    const gridRows = 64;
+    // Desktop: 64 x 64 = 4096 points | Mobile/Tablet (< 1024px): 48 x 48 = 2304 points
+    const isMobileOrTablet = window.innerWidth < 1024;
+    const gridCols = isMobileOrTablet ? 48 : 64;
+    const gridRows = isMobileOrTablet ? 48 : 64;
     const totalPoints = gridCols * gridRows;
-    const waveSpacing = 0.95;
+    const waveSpacing = isMobileOrTablet ? 1.25 : 0.95;
 
     const waveGeometry = new THREE.BufferGeometry();
     const wavePositions = new Float32Array(totalPoints * 3);
@@ -175,18 +177,83 @@ export default function PageHero3DCanvas({
     );
     observer.observe(container);
 
-    // 5. Responsive Resize Handler
+    // 5. Responsive Resize & Layout Handler
+    const updateSceneLayout = (width: number, height: number) => {
+      if (!camera || !renderer) return;
+      const aspect = width / height;
+
+      if (window.innerWidth < 1024) {
+        if (aspect < 0.75) {
+          // Mobile portrait (360px - 430px)
+          camera.fov = 56;
+          camera.position.set(0, 2.5, 26);
+          camera.lookAt(0, -1.2, 0);
+          wavePoints.position.y = 2.2;
+        } else if (aspect < 1.05) {
+          // Tablet portrait (768px - 834px)
+          camera.fov = 50;
+          camera.position.set(0, 3, 27);
+          camera.lookAt(0, -0.8, 0);
+          wavePoints.position.y = 1.4;
+        } else {
+          // Tablet landscape (< 1024px)
+          camera.fov = 46;
+          camera.position.set(0, 3.5, 28);
+          camera.lookAt(0, -0.4, 0);
+          wavePoints.position.y = 0.8;
+        }
+      } else {
+        // Desktop (1024px and above) - 100% UNTOUCHED
+        camera.fov = 45;
+        camera.position.set(0, 4, 28);
+        camera.lookAt(0, 0, 0);
+        wavePoints.position.y = 0;
+      }
+
+      camera.aspect = aspect;
+      camera.updateProjectionMatrix();
+
+      const pr = window.innerWidth < 1024 ? 1.5 : 2;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, pr));
+      renderer.setSize(width, height);
+    };
+
+    let lastWidth = container.clientWidth;
+    let lastHeight = container.clientHeight;
+
     const handleResize = () => {
       if (!container || !renderer) return;
       const width = container.clientWidth;
       const height = container.clientHeight;
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-      renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      if (window.innerWidth < 1024) {
+        const widthDiff = Math.abs(width - lastWidth);
+        const heightDiff = Math.abs(height - lastHeight);
+        // Ignore minor vertical height changes from address bar scrolling
+        if (widthDiff === 0 && heightDiff < 120) {
+          return;
+        }
+      }
+
+      lastWidth = width;
+      lastHeight = height;
+      updateSceneLayout(width, height);
     };
 
     window.addEventListener("resize", handleResize, { passive: true });
+
+    const handleOrientationChange = () => {
+      setTimeout(() => {
+        if (!container) return;
+        lastWidth = container.clientWidth;
+        lastHeight = container.clientHeight;
+        updateSceneLayout(container.clientWidth, container.clientHeight);
+      }, 150);
+    };
+    window.addEventListener("orientationchange", handleOrientationChange, { passive: true });
+
+    // Initial layout setup
+    updateSceneLayout(container.clientWidth, container.clientHeight);
 
     // 6. High-Performance Render Loop with Increased Wave Height
     let animId = 0;
@@ -208,10 +275,20 @@ export default function PageHero3DCanvas({
       mouse.x += (mouse.targetX - mouse.x) * 0.06;
       mouse.y += (mouse.targetY - mouse.y) * 0.06;
 
-      // Camera subtle parallax (Original first wave)
-      camera.position.x = mouse.x * 2.2;
-      camera.position.y = 4 + mouse.y * 1.5;
-      camera.lookAt(0, 0, 0);
+      // Camera subtle parallax
+      if (window.innerWidth < 1024) {
+        const aspect = container.clientWidth / container.clientHeight;
+        const targetY = aspect < 0.75 ? -1.2 : aspect < 1.05 ? -0.8 : -0.4;
+        const baseY = aspect < 0.75 ? 2.5 : aspect < 1.05 ? 3 : 3.5;
+        camera.position.x = mouse.x * 1.5;
+        camera.position.y = baseY + mouse.y * 1.0;
+        camera.lookAt(0, targetY, 0);
+      } else {
+        // Desktop: 100% untouched
+        camera.position.x = mouse.x * 2.2;
+        camera.position.y = 4 + mouse.y * 1.5;
+        camera.lookAt(0, 0, 0);
+      }
 
       // Animate Wave Particles (Original first wave animation)
       const posAttr = waveGeometry.getAttribute("position") as THREE.BufferAttribute;
@@ -269,6 +346,7 @@ export default function PageHero3DCanvas({
       observer.disconnect();
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("orientationchange", handleOrientationChange);
 
       waveMaterial.dispose();
       waveGeometry.dispose();

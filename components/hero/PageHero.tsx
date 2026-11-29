@@ -40,7 +40,7 @@ export default function PageHero({
   bgImage,
   animationVariant = "about",
   nextBgColor = "#000000",
-  blendHeight = "h-44 sm:h-64",
+  blendHeight = "h-28 sm:h-44 lg:h-64",
   className = "",
   children,
 }: PageHeroProps) {
@@ -52,7 +52,7 @@ export default function PageHero({
   return (
     <section
       ref={containerRef}
-      className={`relative min-h-[82vh] sm:min-h-[88vh] flex items-center pt-36 sm:pt-44 pb-24 sm:pb-32 overflow-hidden bg-[#050506] text-white select-none ${className}`}
+      className={`relative min-h-[100svh] lg:min-h-[88vh] flex items-start lg:items-center pt-20 sm:pt-28 lg:pt-44 pb-8 sm:pb-16 lg:pb-32 overflow-hidden bg-[#050506] text-white select-none ${className}`}
     >
       {/* ======================================================== */}
       {/* 1. THREE.JS 3D INTERACTIVE BACKGROUND CANVAS              */}
@@ -103,7 +103,7 @@ export default function PageHero({
 
         {/* Dark Left Vignette for Perfect Editorial Legibility */}
         <div className="absolute inset-y-0 left-0 w-full md:w-3/5 bg-gradient-to-r from-[#050506] via-[#050506]/85 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#050506] via-[#050506]/80 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-28 sm:h-44 bg-gradient-to-b from-[#050506] via-[#050506]/80 to-transparent pointer-events-none" />
       </div>
 
       {/* ======================================================== */}
@@ -112,22 +112,22 @@ export default function PageHero({
       <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-20 w-full">
         <div ref={contentRef} data-anim-stagger="fade-up" className="max-w-3xl">
           {/* Bold Editorial Headline Matching Design Reference: Line 1 Solid, Line 2 Outline + Circle Arrow */}
-          <div className="flex flex-col mb-7">
+          <div className="flex flex-col mb-4 sm:mb-7">
             {/* Line 1: Solid White Bold Uppercase */}
             <span
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold uppercase tracking-tight text-white leading-[0.92]"
+              className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold uppercase tracking-tight text-white leading-[0.92]"
               style={HERO_TITLE_FONT}
             >
               {titlePrefix}
             </span>
 
             {/* Line 2: Hollow Outlined Text + Downward Arrow Circle Icon */}
-            <div className="flex items-center gap-4 sm:gap-6 mt-1 sm:mt-2">
+            <div className="flex items-center gap-3 sm:gap-6 mt-1 sm:mt-2">
               <span
-                className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold uppercase tracking-tight leading-[0.92]"
+                className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold uppercase tracking-tight leading-[0.92]"
                 style={{
                   ...HERO_TITLE_FONT,
-                  WebkitTextStroke: "4px #fff",
+                  WebkitTextStroke: "clamp(2px, 0.4vw, 4px) #fff",
                   paintOrder: "stroke fill",
                   color: "#050506",
                   WebkitTextFillColor: "#050506",
@@ -138,24 +138,24 @@ export default function PageHero({
               </span>
 
               {/* Downward Arrow Circular Badge matching reference pin */}
-              <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white text-black flex items-center justify-center font-bold text-xl sm:text-2xl shadow-2xl flex-shrink-0 hover:scale-105 transition-transform select-none">
+              <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white text-black flex items-center justify-center font-bold text-lg sm:text-2xl shadow-2xl flex-shrink-0 hover:scale-105 transition-transform select-none">
                 ↘
               </div>
             </div>
           </div>
 
           {/* Subheading / Narrative with Left Accent Border matching reference pin */}
-          <div className="border-l-2 border-white/40 pl-5 py-1 mb-8 max-w-xl">
+          <div className="border-l-2 border-white/40 pl-4 sm:pl-5 py-1 mb-4 sm:mb-8 max-w-xl">
             <p className="text-sm sm:text-base text-white/75 leading-relaxed font-sans">
               {description}
             </p>
           </div>
 
           {/* Horizontal Underline (Stats removed, badge removed, underline preserved) */}
-          <div className="border-t border-white/15 max-w-xl my-8" />
+          <div className="border-t border-white/15 max-w-xl my-4 sm:my-8" />
 
           {/* Extra Children */}
-          {children && <div className="mt-8">{children}</div>}
+          {children && <div className="mt-4 sm:mt-8">{children}</div>}
         </div>
       </div>
 

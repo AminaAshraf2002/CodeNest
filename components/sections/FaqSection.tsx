@@ -14,15 +14,15 @@ export default function FaqSection() {
   };
 
   return (
-    <section id="faq" className="py-20 sm:py-28 lg:py-32 border-b border-white/10 relative bg-[#060608] text-white overflow-hidden">
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 relative z-10">
+    <section id="faq" className="pt-6 sm:pt-28 lg:pt-32 pb-14 sm:pb-28 lg:pb-32 border-b border-white/10 relative bg-[#060608] text-white overflow-hidden">
+      <div className="max-w-4xl mx-auto px-4 sm:px-8 relative z-10">
         <SectionHeader
           lightTitle="FREQUENTLY ASKED"
           boldTitle="QUESTIONS"
           subtitlePrefix="Clear answers to common questions"
           badgeText="FAQS"
           subtitleSuffix="before we start"
-          className="mb-12 sm:mb-16"
+          className="mb-8 sm:mb-16"
         />
 
         <div className="divide-y divide-white/10 border-t border-b border-white/10">

@@ -10,20 +10,21 @@ export default function Logo({
   return (
     <>
       {/* Mobile & Tablet Logo (< 1024px): Compact, razor-sharp, never overflows */}
-      <div className="flex lg:hidden items-center gap-2 max-w-[60vw] max-w-[13rem] h-[2.5rem] select-none shrink-0">
+      <div className="flex lg:hidden items-center gap-2 min-w-0 select-none">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/cn-mark.png"
-          alt="CN"
-          className="w-[2rem] h-auto object-contain shrink-0"
+          alt="CodeNest"
+          className="w-[2.5rem] h-auto shrink-0 object-contain"
         />
-        <div className="flex flex-col justify-center leading-none">
+        <div className="flex flex-col justify-center leading-none min-w-0">
           <div className="font-heading font-bold text-[1.15rem] sm:text-[1.25rem] leading-none tracking-tight">
             <span className="text-white">Code</span>
             <span className="text-transparent bg-clip-text bg-gradient-to-br from-[#C5D45A] via-[#94AB32] to-[#789024]">
               Nest
             </span>
           </div>
-          <span className="hidden min-[380px]:block text-[0.4rem] font-semibold tracking-[0.22em] text-[#C0C0C0] uppercase mt-1 leading-none font-sans">
+          <span className="hidden min-[380px]:block text-[0.4rem] font-semibold tracking-[0.22em] text-[#C0C0C0] uppercase mt-1 leading-none font-sans truncate">
             CREATIVE TECHNOLOGY DEVELOPER
           </span>
         </div>

@@ -288,7 +288,7 @@ export default function AgencyStatement() {
         </div>
 
         {/* LAYER 2: cards in fixed bottom-right container, stacked without layout jumps */}
-        <div className="absolute bottom-6 right-5 sm:bottom-10 sm:right-12 z-[20] w-[calc(100vw-8vw)] max-w-[18.75rem] h-[8.5rem] pointer-events-none">
+        <div className="absolute bottom-4 right-4 sm:bottom-10 sm:right-12 z-[20] w-[calc(100vw-2rem)] max-w-[18.75rem] h-[8.5rem] pointer-events-none">
           {[card1Ref, card2Ref].map((ref, i) => (
             <div
               key={i}

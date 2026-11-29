@@ -52,7 +52,7 @@ export default function Navbar() {
         {/* Brand Graphic Logo (Single unified logo component) */}
         <Link
           href="/"
-          className="flex shrink-0 items-center focus:outline-none"
+          className="flex shrink-0 items-center focus:outline-none min-w-0"
           aria-label="CodeNest"
         >
           <Logo />

@@ -159,7 +159,7 @@ export default function WorkSection() {
                   {/* View Project Pill Button in Standard Luxury White */}
                   <Link
                     href={activeProject.link}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-heading font-bold text-black text-sm shadow-[0_10px_30px_-8px_rgba(255,255,255,0.3)] hover:scale-[1.04] active:scale-[0.98] transition-transform duration-200 bg-white hover:bg-[#EDEDED]"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-full font-heading font-bold text-black text-sm shadow-[0_10px_30px_-8px_rgba(255,255,255,0.3)] hover:scale-[1.04] active:scale-[0.98] transition-transform duration-200 bg-white hover:bg-[#EDEDED]"
                   >
                     <span>View project</span>
                     <span className="text-base leading-none">↗</span>

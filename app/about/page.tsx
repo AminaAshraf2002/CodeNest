@@ -25,7 +25,7 @@ export default function AboutPage() {
       />
 
       {/* 2. Story & Approach (Seamlessly melted from Hero without harsh top border) */}
-      <section className="py-20 sm:py-28 border-b border-white/10 bg-[#070905]">
+      <section className="pt-8 sm:pt-20 lg:pt-28 pb-14 sm:pb-20 lg:pb-28 border-b border-white/10 bg-[#070905]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div data-anim="from-left" className="lg:col-span-5">

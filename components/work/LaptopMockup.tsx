@@ -26,10 +26,10 @@ export default function LaptopMockup({
 
   // Decreased, sleek laptop mockup dimensions:
   // compact: max 460px (for 2-column grid cards on /work)
-  // standard: max 620px (for homepage showcase and project detail hero)
+  // standard: full width on mobile/tablet (<1024px), max 620px (38.75rem) on desktop (>=1024px)
   const defaultMaxWidth = compact
     ? "max-w-[26.25rem] sm:max-w-[28.75rem]"
-    : "max-w-[35rem] sm:max-w-[38.75rem]";
+    : "w-full max-w-full lg:max-w-[38.75rem]";
 
   return (
     <div
@@ -114,7 +114,7 @@ export default function LaptopMockup({
 
         {/* Laptop Base */}
         <div
-          className="relative -mt-[1px] left-[-5%] w-[110%] h-[0.6875rem] sm:h-[0.8125rem] rounded-b-[1rem] sm:rounded-b-[1.125rem] border-t border-white/10 shadow-[0_12px_25px_rgba(0,0,0,0.8)]"
+          className="relative -mt-[1px] left-[-2%] sm:left-[-5%] w-[104%] sm:w-[110%] h-[0.6875rem] sm:h-[0.8125rem] rounded-b-[1rem] sm:rounded-b-[1.125rem] border-t border-white/10 shadow-[0_12px_25px_rgba(0,0,0,0.8)]"
           style={{
             background: "linear-gradient(180deg, #2c2c2c 0%, #0f0f0f 100%)",
           }}

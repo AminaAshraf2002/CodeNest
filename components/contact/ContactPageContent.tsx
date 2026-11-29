@@ -133,42 +133,44 @@ export default function ContactPageContent() {
   };
 
   return (
-    <div className="w-full bg-[#050506] text-white overflow-hidden py-16 sm:py-24 px-5 sm:px-8 lg:px-12 select-none">
+    <div className="w-full bg-[#050506] text-white overflow-hidden pt-6 sm:pt-8 lg:py-24 pb-12 sm:pb-24 px-4 sm:px-8 lg:px-12 select-none">
       <div className="max-w-6xl mx-auto w-full">
         {/* ======================================================== */}
         {/* 1. TOP EDITORIAL HERO HEADER (Matching Reference Image 1) */}
         {/* ======================================================== */}
-        <div className="w-full mb-16 sm:mb-24 pt-8">
-          <div data-anim="fade-down" className="flex items-center justify-between mb-8 pb-4 border-b border-white/10 text-xs font-mono text-white/50">
+        <div className="w-full mb-8 sm:mb-12 lg:mb-24 pt-0">
+          <div data-anim="fade-down" className="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-8 pb-3 sm:pb-4 border-b border-white/10 text-xs font-mono text-white/50">
             <span>2024 — PRESENT</span>
             <span className="uppercase tracking-widest">INDEX // CONTACT &amp; ARCHIVE</span>
           </div>
 
-          {/* Clean stacked editorial title */}
+          {/* Clean stacked editorial title / rotating-words block */}
           <div
             data-anim-stagger="fade-up"
-            className="flex flex-col text-3xl sm:text-4xl md:text-5xl lg:text-[4rem] font-bold tracking-tight leading-[0.98] select-none"
+            className="relative h-auto overflow-visible flex flex-col text-2xl sm:text-3xl md:text-4xl lg:text-[4rem] font-bold tracking-tight leading-[1.25] sm:leading-[1.2] lg:leading-[0.98] select-none"
             style={FONT}
           >
-            <span className="text-white/20 hover:text-white/40 transition-colors">All projects</span>
-            <span className="text-white/35 hover:text-white/60 transition-colors">Strategy</span>
-            <span className="text-white">Design</span>
-            <span className="text-white/40 hover:text-white/70 transition-colors">Engineering</span>
+            <div className="flex flex-col space-y-1 sm:space-y-1.5 lg:space-y-0">
+              <span className="text-white/20 hover:text-white/40 transition-colors">All projects</span>
+              <span className="text-white/35 hover:text-white/60 transition-colors">Strategy</span>
+              <span className="text-white">Design</span>
+              <span className="text-white/40 hover:text-white/70 transition-colors">Engineering</span>
+            </div>
           </div>
         </div>
 
         {/* ======================================================== */}
         {/* 2. MAIN CONTACT SECTION (Matching Reference Image 2)      */}
         {/* ======================================================== */}
-        <div className="relative w-full pt-12 pb-20">
-          {/* Giant 'Contact Us' Watermark Text in Background with Radial Lighting & Deep Shadow Blending */}
+        <div className="relative w-full pt-8 sm:pt-12 lg:pt-12 pb-12 sm:pb-20">
+          {/* Giant 'Contact Us' Watermark Text in Background on Desktop, Tablet & Mobile */}
           <div
             aria-hidden="true"
-            className="absolute -top-16 sm:-top-24 left-1/2 -translate-x-1/2 w-full flex justify-center items-center pointer-events-none select-none overflow-visible z-0"
+            className="flex absolute -top-4 sm:-top-6 lg:-top-24 left-1/2 -translate-x-1/2 w-full justify-center items-center pointer-events-none select-none overflow-hidden lg:overflow-visible z-0 bg-transparent"
           >
-            {/* Soft Radial Backlight Spotlight behind the title */}
+            {/* Soft Radial Backlight Spotlight behind the title (Desktop only) */}
             <div
-              className="absolute w-[37.5rem] sm:w-[59.375rem] h-[21.25rem] rounded-full pointer-events-none -top-10"
+              className="hidden lg:block absolute w-[37.5rem] sm:w-[59.375rem] h-[21.25rem] rounded-full pointer-events-none -top-10"
               style={{
                 background:
                   "radial-gradient(ellipse 70% 50% at 50% 20%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 75%)",
@@ -176,9 +178,9 @@ export default function ContactPageContent() {
               }}
             />
 
-            {/* Deep Ambient Backing Shadow Blob for contrast & depth */}
+            {/* Deep Ambient Backing Shadow Blob for contrast & depth (Desktop only) */}
             <div
-              className="absolute w-[31.25rem] sm:w-[50rem] h-[13.75rem] rounded-full pointer-events-none top-8"
+              className="hidden lg:block absolute w-[31.25rem] sm:w-[50rem] h-[13.75rem] rounded-full pointer-events-none top-8"
               style={{
                 background:
                   "radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 80%)",
@@ -186,10 +188,10 @@ export default function ContactPageContent() {
               }}
             />
 
-            {/* Dimensional 'Contact Us' with Gradient Blend */}
+            {/* Dimensional 'Contact Us' with Gradient Blend - no box, fully transparent wrapper */}
             <div
               data-anim="zoom-in"
-              className="relative text-6xl sm:text-8xl md:text-[10rem] lg:text-[11.8rem] font-extrabold tracking-tighter whitespace-nowrap"
+              className="relative [font-size:clamp(3rem,13vw,11.8rem)] font-extrabold tracking-tighter whitespace-nowrap opacity-25 sm:opacity-35 lg:opacity-100 bg-transparent select-none"
               style={{
                 ...FONT,
                 color: "transparent",
@@ -204,41 +206,41 @@ export default function ContactPageContent() {
           </div>
 
           {/* Top Form Grid (Two Columns: Left Info + Right Form Card) */}
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-16">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-12 sm:mb-16">
             {/* Left Column: Reach Out + Checklist + Social Pills */}
             <div data-anim="from-left" className="lg:col-span-5 flex flex-col justify-between">
               <div>
                 <h2
-                  className="text-3xl sm:text-4xl font-bold text-white tracking-tight flex items-center gap-2 mb-4"
+                  className="text-3xl sm:text-4xl font-bold text-white tracking-tight flex items-center gap-2 mb-3 sm:mb-4"
                   style={FONT}
                 >
                   <span>Reach out</span>
                   <span className="text-white/80 text-3xl sm:text-4xl">↗</span>
                 </h2>
 
-                <p className="text-sm sm:text-base text-white/70 leading-relaxed mb-8 max-w-md font-sans">
+                <p className="[font-size:0.9rem] sm:text-base text-white/70 leading-relaxed mb-6 sm:mb-8 max-w-md font-sans">
                   Have a question or need assistance? Reach out to our dedicated support team. We&apos;re here
                   to help with any inquiries you may have.
                 </p>
 
                 {/* Checklist */}
-                <div className="space-y-3.5 mb-10">
-                  <div className="flex items-center gap-3 text-xs sm:text-sm text-white/90">
-                    <span className="w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-[0.5625rem] text-white">
+                <div className="space-y-3 mb-8 sm:mb-10">
+                  <div className="flex items-center gap-3 [font-size:0.85rem] sm:text-sm text-white/90">
+                    <span className="w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-[0.5625rem] text-white shrink-0">
                       <FaCheck />
                     </span>
                     <span>Personalized assistance</span>
                   </div>
 
-                  <div className="flex items-center gap-3 text-xs sm:text-sm text-white/90">
-                    <span className="w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-[0.5625rem] text-white">
+                  <div className="flex items-center gap-3 [font-size:0.85rem] sm:text-sm text-white/90">
+                    <span className="w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-[0.5625rem] text-white shrink-0">
                       <FaCheck />
                     </span>
                     <span>Timely response</span>
                   </div>
 
-                  <div className="flex items-center gap-3 text-xs sm:text-sm text-white/90">
-                    <span className="w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-[0.5625rem] text-white">
+                  <div className="flex items-center gap-3 [font-size:0.85rem] sm:text-sm text-white/90">
+                    <span className="w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-[0.5625rem] text-white shrink-0">
                       <FaCheck />
                     </span>
                     <span>Comprehensive support</span>
@@ -247,15 +249,15 @@ export default function ContactPageContent() {
               </div>
 
               {/* Social Icons Row (Rounded Square Buttons) */}
-              <div className="flex items-center gap-3 pt-2">
+              <div className="flex items-center gap-3 pt-1">
                 <a
                   href={SITE_CONFIG.whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
-                  className="w-11 h-11 rounded-xl border border-white/10 bg-white/[0.04] flex items-center justify-center text-white/80 hover:text-white hover:border-white/30 transition-all hover:scale-105"
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-white/10 bg-white/[0.04] flex items-center justify-center text-white/80 hover:text-white hover:border-white/30 transition-all hover:scale-105 cursor-pointer"
                 >
-                  <FaWhatsapp className="text-sm text-[#25D366]" />
+                  <FaWhatsapp className="text-base text-[#25D366]" />
                 </a>
 
                 <a
@@ -263,23 +265,23 @@ export default function ContactPageContent() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="w-11 h-11 rounded-xl border border-white/10 bg-white/[0.04] flex items-center justify-center text-white/80 hover:text-white hover:border-white/30 transition-all hover:scale-105"
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-white/10 bg-white/[0.04] flex items-center justify-center text-white/80 hover:text-white hover:border-white/30 transition-all hover:scale-105 cursor-pointer"
                 >
-                  <FaInstagram className="text-sm" />
+                  <FaInstagram className="text-base" />
                 </a>
 
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
                   aria-label="Email"
-                  className="w-11 h-11 rounded-xl border border-white/10 bg-white/[0.04] flex items-center justify-center text-white/80 hover:text-white hover:border-white/30 transition-all hover:scale-105"
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-white/10 bg-white/[0.04] flex items-center justify-center text-white/80 hover:text-white hover:border-white/30 transition-all hover:scale-105 cursor-pointer"
                 >
-                  <FaEnvelope className="text-sm" />
+                  <FaEnvelope className="text-base" />
                 </a>
               </div>
             </div>
 
             {/* Right Column: Dark Glass Contact Card (Matching Image 2) */}
-            <div data-anim="from-right" className="lg:col-span-7 rounded-3xl border border-white/15 bg-[#0b0c10]/80 backdrop-blur-2xl p-6 sm:p-10 shadow-2xl">
+            <div data-anim="from-right" className="lg:col-span-7 rounded-3xl border border-white/15 bg-[#0b0c10]/80 backdrop-blur-2xl p-5 sm:p-10 shadow-2xl w-full">
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Honeypot anti-spam */}
                 <input
@@ -294,7 +296,7 @@ export default function ContactPageContent() {
                 />
 
                 {/* Name & Phone Number Row */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
                   <div>
                     <input
                       type="text"
@@ -303,7 +305,7 @@ export default function ContactPageContent() {
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full px-5 py-4 rounded-2xl border border-white/10 bg-white/[0.04] text-white placeholder-white/40 text-sm focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all"
+                      className="w-full px-5 py-3.5 sm:py-4 min-h-[48px] rounded-2xl border border-white/10 bg-white/[0.04] text-white placeholder-white/40 text-base focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all"
                     />
                     {errors.name && (
                       <span className="text-xs text-red-400 mt-1 block px-2">{errors.name}</span>
@@ -318,7 +320,7 @@ export default function ContactPageContent() {
                       required
                       value={formData.whatsappNumber}
                       onChange={handleChange}
-                      className="w-full px-5 py-4 rounded-2xl border border-white/10 bg-white/[0.04] text-white placeholder-white/40 text-sm focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all"
+                      className="w-full px-5 py-3.5 sm:py-4 min-h-[48px] rounded-2xl border border-white/10 bg-white/[0.04] text-white placeholder-white/40 text-base focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all"
                     />
                     {errors.whatsappNumber && (
                       <span className="text-xs text-red-400 mt-1 block px-2">
@@ -329,7 +331,7 @@ export default function ContactPageContent() {
                 </div>
 
                 {/* Email & Services Dropdown Row */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
                   <div>
                     <input
                       type="email"
@@ -338,7 +340,7 @@ export default function ContactPageContent() {
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-5 py-4 rounded-2xl border border-white/10 bg-white/[0.04] text-white placeholder-white/40 text-sm focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all"
+                      className="w-full px-5 py-3.5 sm:py-4 min-h-[48px] rounded-2xl border border-white/10 bg-white/[0.04] text-white placeholder-white/40 text-base focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all"
                     />
                     {errors.email && (
                       <span className="text-xs text-red-400 mt-1 block px-2">{errors.email}</span>
@@ -353,7 +355,7 @@ export default function ContactPageContent() {
                       value={formData.projectType}
                       onChange={handleChange}
                       aria-label="Select Service Discipline"
-                      className={`w-full px-5 py-4 rounded-2xl border border-white/10 bg-[#0d0e14] text-sm focus:outline-none focus:border-white/30 transition-all cursor-pointer appearance-none ${formData.projectType ? "text-white" : "text-white/40"
+                      className={`w-full px-5 py-3.5 sm:py-4 min-h-[48px] rounded-2xl border border-white/10 bg-[#0d0e14] text-base focus:outline-none focus:border-white/30 transition-all cursor-pointer appearance-none ${formData.projectType ? "text-white" : "text-white/40"
                         }`}
                     >
                       <option value="" disabled className="bg-[#0e0f14] text-white/40">
@@ -413,7 +415,7 @@ export default function ContactPageContent() {
                     rows={6}
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-5 py-4 rounded-2xl border border-white/10 bg-white/[0.04] text-white placeholder-white/40 text-sm focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all resize-none"
+                    className="w-full px-5 py-3.5 sm:py-4 min-h-[120px] rounded-2xl border border-white/10 bg-white/[0.04] text-white placeholder-white/40 text-base focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all resize-none"
                   />
                   {errors.message && (
                     <span className="text-xs text-red-400 mt-1 block px-2">{errors.message}</span>
@@ -438,7 +440,7 @@ export default function ContactPageContent() {
                   type="submit"
                   disabled={submitting}
                   style={FONT}
-                  className="w-full py-4 px-6 rounded-full bg-white text-black font-semibold text-sm hover:bg-white/90 active:scale-[0.99] transition-all cursor-pointer shadow-lg disabled:opacity-50 disabled:cursor-not-allowed text-center"
+                  className="w-full py-4 px-6 min-h-[48px] rounded-full bg-white text-black font-semibold text-base sm:text-sm hover:bg-white/90 active:scale-[0.99] transition-all cursor-pointer shadow-lg disabled:opacity-50 disabled:cursor-not-allowed text-center flex items-center justify-center"
                 >
                   {submitting ? "Sending..." : "Submit"}
                 </button>

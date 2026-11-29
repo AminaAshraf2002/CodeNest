@@ -175,28 +175,66 @@ export default function OperatingPrinciples() {
       <style>{`
         @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap");
 
-        .hww-section { padding: 6rem 1.25rem; }
+        .hww-section { padding: 3rem 1.25rem 1rem; }
         @media (min-width: 640px)  { .hww-section { padding: 7rem 2rem; } }
         @media (min-width: 1024px) { .hww-section { padding: 8rem 3.5rem; } }
 
         .hww-grid {
           display: grid;
           grid-template-columns: minmax(0, 1fr);
-          gap: 3rem;
+          gap: 2rem;
           align-items: start;
           width: 100%;
           max-width: 80rem;
-          margin: 0 auto 4rem;
+          margin: 0 auto 1.5rem;
           position: relative;
           z-index: 10;
         }
+        @media (min-width: 640px) {
+          .hww-grid { gap: 3rem; margin: 0 auto 3rem; }
+        }
         @media (min-width: 1024px) {
-          .hww-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 4rem; }
+          .hww-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 4rem; margin: 0 auto 4rem; }
         }
 
-        .hww-row-title { font-size: 0.9375rem; }
+        .hww-intro-p {
+          font-size: 0.875rem;
+          line-height: 1.6;
+          margin-bottom: 1.5rem;
+        }
+        @media (min-width: 640px) {
+          .hww-intro-p {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 2.25rem;
+          }
+        }
+
+        .hww-row-title { font-size: 0.8125rem; }
+        @media (min-width: 480px)  { .hww-row-title { font-size: 0.9375rem; } }
         @media (min-width: 640px)  { .hww-row-title { font-size: 1.0625rem; } }
         @media (min-width: 1024px) { .hww-row-title { font-size: 1.25rem; } }
+
+        .hww-row-num { font-size: 0.8125rem; }
+        @media (min-width: 640px)  { .hww-row-num { font-size: 0.9375rem; } }
+
+        .hww-row-tag { font-size: 0.5625rem; }
+        @media (min-width: 640px)  { .hww-row-tag { font-size: 0.625rem; } }
+
+        .hww-row-desc {
+          font-size: 0.75rem;
+          line-height: 1.5;
+          padding-left: 2.25rem;
+          padding-right: 0.5rem;
+        }
+        @media (min-width: 640px) {
+          .hww-row-desc {
+            font-size: 0.8125rem;
+            line-height: 1.6;
+            padding-left: 2.75rem;
+            padding-right: 3.75rem;
+          }
+        }
       `}</style>
 
       {/* BACKGROUND: black base + brand-green glows + blueprint grid (matches logo and "engineered" content) */}
@@ -332,7 +370,7 @@ export default function OperatingPrinciples() {
                   ...FONT,
                   fontWeight: 800,
                   textTransform: "uppercase",
-                  fontSize: "clamp(2.6rem, 5.5vw, 4.4rem)",
+                  fontSize: "clamp(1.85rem, 6.5vw, 4.4rem)",
                   letterSpacing: "-0.03em",
                 }}
               >
@@ -341,8 +379,8 @@ export default function OperatingPrinciples() {
 
               <svg
                 style={{
-                  width: "clamp(2.25rem, 4.5vw, 3.375rem)",
-                  height: "clamp(2.25rem, 4.5vw, 3.375rem)",
+                  width: "clamp(1.65rem, 4vw, 3.375rem)",
+                  height: "clamp(1.65rem, 4vw, 3.375rem)",
                   flexShrink: 0,
                   color: "#fff",
                 }}
@@ -366,7 +404,7 @@ export default function OperatingPrinciples() {
                 fontWeight: 800,
                 textTransform: "uppercase",
                 marginTop: "0.5rem",
-                fontSize: "clamp(2.6rem, 5.5vw, 4.4rem)",
+                fontSize: "clamp(1.85rem, 6.5vw, 4.4rem)",
                 letterSpacing: "-0.03em",
               }}
             >
@@ -379,12 +417,10 @@ export default function OperatingPrinciples() {
         <div style={{ width: "100%", minWidth: 0 }}>
           <p
             data-anim="fade-up"
+            className="hww-intro-p"
             style={{
               ...FONT,
-              marginBottom: "2.25rem",
               maxWidth: "30rem",
-              fontSize: "1rem",
-              lineHeight: 1.7,
               color: "#c0c3ce",
               fontWeight: 300,
               letterSpacing: "0.02em",
@@ -424,11 +460,11 @@ export default function OperatingPrinciples() {
                   <div style={{ display: "flex", alignItems: "center", gap: "0.875rem", width: "100%" }}>
                     {/* Number */}
                     <span
+                      className="hww-row-num"
                       style={{
                         ...FONT,
                         width: "1.875rem",
                         flexShrink: 0,
-                        fontSize: "0.9375rem",
                         color: isActive ? "rgba(255,255,255,0.6)" : "rgba(255,255,255,0.35)",
                         transition: "color 0.2s ease",
                       }}
@@ -452,6 +488,7 @@ export default function OperatingPrinciples() {
 
                     {/* Tag pill on active row (now at the right edge) */}
                     <span
+                      className="hww-row-tag"
                       style={{
                         ...FONT,
                         marginLeft: "auto",
@@ -459,7 +496,6 @@ export default function OperatingPrinciples() {
                         borderRadius: 999,
                         background: "#E5E7EB",
                         color: "#000",
-                        fontSize: "0.625rem",
                         fontWeight: 600,
                         pointerEvents: "none",
                         whiteSpace: "nowrap",
@@ -473,13 +509,10 @@ export default function OperatingPrinciples() {
 
                   {/* Description */}
                   <p
+                    className="hww-row-desc"
                     style={{
                       ...FONT,
-                      fontSize: "0.8125rem",
-                      lineHeight: 1.6,
                       color: isActive ? "#d8dbe4" : "#8e919d",
-                      paddingLeft: "2.75rem",
-                      paddingRight: "3.75rem",
                       marginTop: "0.5rem",
                       marginBottom: 0,
                       transition: "color 0.2s ease",

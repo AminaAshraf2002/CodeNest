@@ -13,95 +13,67 @@ const FONT = { fontFamily: "'Outfit', sans-serif" } as const;
 export default function ContactCta() {
   return (
     <section
-      className="relative py-10 sm:py-14 overflow-hidden border-t border-white/10 bg-black flex justify-center items-center"
+      className="relative py-10 sm:py-14 overflow-hidden border-t border-white/10 bg-black flex justify-center items-center px-4 sm:px-6"
     >
       <div
         data-anim="zoom-in"
-        style={{
-          position: "relative",
-          zIndex: 10,
-          width: "100%",
-          display: "flex",
-          justifyContent: "center",
-          padding: "0 1rem",
-        }}
+        className="relative z-10 w-full flex justify-center"
       >
         <div
+          className="w-full sm:w-auto max-w-full p-3 sm:py-2.5 sm:px-6 rounded-2xl border border-white/20 bg-white/[0.04] backdrop-blur-xl flex flex-wrap items-center justify-center gap-3 sm:gap-5"
           style={{
-            display: "inline-flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "1.25rem",
-            padding: "0.625rem 1.5rem",
-            borderRadius: "1rem",
-            border: "1px dashed rgba(255,255,255,0.2)",
-            background: "rgba(255,255,255,0.04)",
-            backdropFilter: "blur(20px)",
-            WebkitBackdropFilter: "blur(20px)",
+            borderStyle: "dashed",
           }}
         >
-          <Link
-            href="/contact"
-            style={{
-              ...FONT,
-              padding: "0.25rem 0.875rem",
-              borderRadius: "0.375rem",
-              background: "#fff",
-              color: "#000",
-              fontWeight: 600,
-              fontSize: "0.875rem",
-              transition: "transform 0.2s ease, background 0.2s ease",
-            }}
-            className="hover:scale-105 hover:bg-white/95"
-          >
-            Reach Us Today!
-          </Link>
+          {/* Row 1 on mobile: Button + 3 Icons */}
+          <div className="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+            <Link
+              href="/contact"
+              style={FONT}
+              className="min-h-[44px] px-4 py-2 rounded-md bg-white text-black font-semibold [font-size:0.85rem] inline-flex items-center justify-center hover:scale-105 hover:bg-white/95 transition-all shrink-0 select-none shadow-md"
+            >
+              Get a Free Quote
+            </Link>
 
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.875rem",
-              color: "rgba(255,255,255,0.8)",
-            }}
-          >
-            <a
-              href={SITE_CONFIG.whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              className="hover:scale-110 transition-transform"
-            >
-              <FaWhatsapp style={{ color: "#25D366", fontSize: "1rem" }} />
-            </a>
-            <a
-              href={SITE_CONFIG.instagramLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="hover:scale-110 hover:text-white transition-all"
-            >
-              <FaInstagram style={{ fontSize: "1rem" }} />
-            </a>
-            <a
-              href={`mailto:${SITE_CONFIG.email}`}
-              aria-label="Email"
-              className="hover:scale-110 hover:text-white transition-all"
-            >
-              <FaEnvelope style={{ fontSize: "1rem" }} />
-            </a>
+            <div className="flex items-center justify-center gap-2 text-white/80">
+              <a
+                href={SITE_CONFIG.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:text-white hover:scale-110 transition-all cursor-pointer"
+              >
+                <FaWhatsapp className="text-[#25D366] text-base" />
+              </a>
+              <a
+                href={SITE_CONFIG.instagramLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:text-white hover:scale-110 transition-all cursor-pointer"
+              >
+                <FaInstagram className="text-base" />
+              </a>
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                aria-label="Email"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:text-white hover:scale-110 transition-all cursor-pointer"
+              >
+                <FaEnvelope className="text-base" />
+              </a>
+            </div>
           </div>
 
-          <span style={{ width: 1, height: "0.875rem", background: "rgba(255,255,255,0.2)" }} />
+          {/* Row 2 on mobile: Horizontal Divider Line */}
+          <div className="w-full h-px bg-white/10 block sm:hidden" />
 
+          {/* Vertical divider on desktop (640px and above) */}
+          <span className="hidden sm:block w-px h-3.5 bg-white/20" />
+
+          {/* CodeNest Studio label */}
           <span
-            style={{
-              ...FONT,
-              fontSize: "0.875rem",
-              fontWeight: 500,
-              color: "rgba(255,255,255,0.9)",
-            }}
+            style={FONT}
+            className="text-white/90 [font-size:0.875rem] font-medium text-center w-full sm:w-auto"
           >
             CodeNest Studio
           </span>

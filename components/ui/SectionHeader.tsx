@@ -41,9 +41,9 @@ export default function SectionHeader({
       className={`${isLeft ? "text-left" : "text-center"} ${className}`}
     >
       <h2
-        className={`text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-white flex ${
-          isLeft ? "justify-start" : "justify-center"
-        } items-baseline gap-[0.3em] mb-3`}
+        className={`[font-size:clamp(1.75rem,7.5vw,3rem)] sm:text-5xl md:text-6xl lg:text-6xl uppercase tracking-tight text-white flex flex-wrap ${
+          isLeft ? "justify-start text-left" : "justify-center text-center"
+        } items-baseline gap-[0.3em] mb-3 sm:mb-4 lg:mb-3 leading-tight`}
         style={{ fontFamily: "'Outfit', sans-serif" }}
       >
         <span style={{ fontWeight: 200 }}>{lightTitle}</span>
@@ -52,14 +52,15 @@ export default function SectionHeader({
 
       {(subtitlePrefix || badgeText || subtitleSuffix) && (
         <div
-          className={`text-sm sm:text-base flex items-center ${
-            isLeft ? "justify-start" : "justify-center"
-          } gap-2 text-[#b8b8c2]`}
+          className={`text-xs sm:text-sm lg:text-base flex flex-wrap items-center ${
+            isLeft ? "justify-start text-left" : "justify-center text-center"
+          } gap-x-1.5 gap-y-1 text-[#b8b8c2] max-w-[90%] ${isLeft ? "" : "mx-auto"}`}
           style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 300 }}
         >
           {subtitlePrefix && <span>{subtitlePrefix}</span>}
           {badgeText && (
             <span
+              className="whitespace-nowrap shrink-0 inline-flex items-center"
               style={{
                 padding: "0.125rem 0.5rem",
                 borderRadius: "0.25rem",

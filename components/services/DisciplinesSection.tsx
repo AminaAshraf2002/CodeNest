@@ -11,7 +11,7 @@ export default function DisciplinesSection() {
   return (
     <section
       id="detailed-disciplines"
-      className="relative py-20 sm:py-32 px-5 sm:px-8 bg-black overflow-hidden select-none border-t border-white/10"
+      className="relative pt-12 sm:pt-32 pb-4 sm:pb-32 px-4 sm:px-8 bg-black overflow-hidden select-none border-t border-white/10"
     >
       <div className="max-w-[71.875rem] mx-auto w-full">
         {/* Section Header */}
@@ -122,11 +122,11 @@ export default function DisciplinesSection() {
                           {service.description}
                         </p>
 
-                        <div className="flex items-center gap-6 mt-auto">
+                        <div className="flex flex-wrap items-center gap-4 sm:gap-6 mt-auto pt-2">
                           {/* VIEW ———— PROJECTS Link matching reference screenshot */}
                           <Link
                             href="/work"
-                            className="group/link inline-flex items-center gap-3 font-mono text-[0.6875rem] sm:text-xs tracking-widest uppercase text-white/70 hover:text-white transition-colors"
+                            className="group/link inline-flex items-center gap-3 font-mono text-[0.6875rem] sm:text-xs tracking-widest uppercase text-white/70 hover:text-white transition-colors min-h-[44px] py-1"
                           >
                             <span>VIEW</span>
                             <span className="w-10 sm:w-14 h-[1px] bg-white/30 group-hover/link:w-18 group-hover/link:bg-white transition-all" />
@@ -136,7 +136,7 @@ export default function DisciplinesSection() {
                           {/* Direct Enquiry Link */}
                           <Link
                             href={`/contact?service=${service.id}`}
-                            className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] sm:text-xs tracking-wider uppercase text-white/70 hover:text-white transition-colors"
+                            className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] sm:text-xs tracking-wider uppercase text-white/70 hover:text-white transition-colors min-h-[44px] py-1"
                           >
                             <span>GET A FREE QUOTE</span>
                             <span className="text-white">↗</span>

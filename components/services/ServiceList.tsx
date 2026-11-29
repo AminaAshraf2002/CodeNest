@@ -157,7 +157,7 @@ export default function ServiceList() {
   return (
     <div
       ref={sectionRef}
-      className="relative w-full min-h-[90vh] lg:min-h-screen py-24 sm:py-32 md:py-36 px-5 sm:px-8 lg:px-12 overflow-hidden select-none flex flex-col items-center justify-center bg-[#050506]"
+      className="relative w-full min-h-[90vh] lg:min-h-screen pt-8 sm:pt-20 md:pt-28 lg:pt-36 pb-14 sm:pb-20 md:pb-28 lg:pb-36 px-4 sm:px-8 lg:px-12 overflow-hidden select-none flex flex-col items-center justify-center bg-[#050506]"
     >
       {/* Font: Outfit with all weights (thin to bold) */}
       <style>{`
@@ -165,14 +165,14 @@ export default function ServiceList() {
       `}</style>
 
       {/* ============================================================ */}
-      {/* BACKGROUND: UNCHANGED (Deep Black + Faint Waves)             */}
+      {/* BACKGROUND: Deep Black + Faint Wavy Lines                   */}
       {/* ============================================================ */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 select-none overflow-hidden"
+        className="absolute inset-0 z-0 w-full h-full pointer-events-none select-none overflow-hidden"
       >
         <div
-          className="absolute inset-0 z-0 opacity-[0.035] mix-blend-overlay pointer-events-none"
+          className="absolute inset-0 z-0 w-full h-full opacity-[0.035] mix-blend-overlay pointer-events-none"
           style={{
             backgroundImage:
               "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
@@ -180,13 +180,14 @@ export default function ServiceList() {
           }}
         />
 
-        <div className="absolute inset-0 z-0 opacity-20 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 z-0 w-full h-full opacity-20 pointer-events-none overflow-hidden">
           <svg
             className="w-full h-full object-cover"
             viewBox="0 0 1440 900"
             preserveAspectRatio="xMidYMid slice"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            style={{ width: "100%", height: "100%" }}
           >
             <path d="M-100 140 C 300 70, 600 230, 1100 110 C 1300 60, 1500 170, 1600 190" stroke="#E3D9D1" strokeWidth="1.2" strokeDasharray="4 6" opacity="0.35" />
             <path d="M-100 270 C 250 190, 700 370, 1050 230 C 1300 150, 1520 290, 1600 310" stroke="#E3D9D1" strokeWidth="1" opacity="0.40" />
@@ -203,9 +204,9 @@ export default function ServiceList() {
       {/* ============================================================ */}
       <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center">
         {/* 1. Header */}
-        <div className="text-center mb-10 sm:mb-14">
+        <div className="text-center mb-8 sm:mb-10 lg:mb-14">
           <h2
-            className="text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-white"
+            className="[font-size:clamp(1.75rem,7.5vw,3.75rem)] lg:text-6xl uppercase tracking-tight text-white whitespace-nowrap leading-tight"
             style={{
               ...FONT,
               marginBottom: "0.75rem",
@@ -213,6 +214,7 @@ export default function ServiceList() {
               justifyContent: "center",
               alignItems: "baseline",
               gap: "0.3em",
+              whiteSpace: "nowrap",
             }}
           >
             <span ref={ourRef} style={{ display: "inline-block", fontWeight: 200 }}>
@@ -225,13 +227,13 @@ export default function ServiceList() {
 
           <div
             ref={subRef}
-            className="text-sm sm:text-base"
+            className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-sm lg:text-base px-2 text-center"
             style={{
               ...FONT,
               display: "flex",
+              flexWrap: "wrap",
               alignItems: "center",
               justifyContent: "center",
-              gap: "0.5rem",
               color: "#b8b8c2",
               fontWeight: 300,
             }}
@@ -254,8 +256,8 @@ export default function ServiceList() {
           </div>
 
           {/* Basic SEO included with every website selling point badge */}
-          <div className="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 bg-white/[0.05] text-xs font-mono text-white/90">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#9BB835] animate-pulse" />
+          <div className="mt-3.5 sm:mt-4 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-white/20 bg-white/[0.05] [font-size:clamp(0.68rem,2.5vw,0.75rem)] sm:text-xs font-mono text-white/90 max-w-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#9BB835] animate-pulse shrink-0" />
             <span>Basic SEO included with every website</span>
           </div>
 
@@ -264,7 +266,7 @@ export default function ServiceList() {
             style={{
               width: "6.875rem",
               height: 1,
-              margin: "1.375rem auto 0",
+              margin: "1.25rem auto 0",
               background: "rgba(255,255,255,0.3)",
               transformOrigin: "center",
             }}
@@ -273,8 +275,7 @@ export default function ServiceList() {
 
         {/* 2. Glass cards: ONE corner fades fully into the background */}
         <div
-          className="w-full grid grid-cols-1 sm:grid-cols-2 mb-12 sm:mb-16"
-          style={{ gap: "1.125rem" }}
+          className="w-full grid grid-cols-1 min-[340px]:grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-2.5 sm:gap-4 lg:gap-[1.125rem] mb-10 sm:mb-12 lg:mb-16"
         >
           {SERVICE_ITEMS.map((item, idx) => {
             const isLeft = idx % 2 === 0;
@@ -302,13 +303,13 @@ export default function ServiceList() {
                 }}
                 onMouseMove={onCardMove}
                 onMouseLeave={onCardLeave}
+                className="relative flex items-center justify-center min-h-[3.5rem] min-h-[44px] h-full lg:h-[3.875rem] px-2.5 py-2 sm:px-4 sm:py-2.5 lg:px-6 lg:py-0 rounded-lg overflow-hidden text-center cursor-pointer select-none"
                 style={{
                   position: "relative",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  height: "3.875rem",
-                  padding: "0 1.5rem",
+                  minHeight: "3.5rem",
                   borderRadius: "0.5rem",
                   overflow: "hidden",
                   textAlign: "center",
@@ -361,7 +362,7 @@ export default function ServiceList() {
 
                 {/* Service Title */}
                 <span
-                  className="text-base sm:text-[1.0625rem] md:text-lg"
+                  className="[font-size:clamp(0.72rem,2.6vw,0.825rem)] sm:text-sm lg:text-[1.0625rem] md:text-lg leading-tight sm:leading-snug"
                   style={{
                     ...FONT,
                     position: "relative",
@@ -381,7 +382,7 @@ export default function ServiceList() {
         {/* 3. Bottom: contact capsule */}
         <div
           ref={bottomRef}
-          className="flex flex-col items-center justify-center gap-3.5 text-center"
+          className="flex flex-col items-center justify-center gap-3.5 text-center w-full max-w-full px-2"
         >
           <div className="flex items-center gap-1.5 text-xs sm:text-sm uppercase tracking-widest text-white/60 font-mono">
             <span>Make Your</span>
@@ -390,7 +391,7 @@ export default function ServiceList() {
           </div>
 
           <div
-            className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 px-7 py-3 rounded-2xl border border-white/15"
+            className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 px-4 sm:px-7 py-2.5 sm:py-3 rounded-2xl border border-white/15 max-w-full"
             style={{
               background:
                 "linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%)",
@@ -403,9 +404,9 @@ export default function ServiceList() {
               href={SITE_CONFIG.instagramLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:text-white transition-colors min-h-[44px] py-1"
             >
-              <FaInstagram className="text-white/70 text-base" />
+              <FaInstagram className="text-white/70 text-base shrink-0" />
               <span>@{SITE_CONFIG.instagramHandle}</span>
             </a>
 
@@ -415,9 +416,9 @@ export default function ServiceList() {
               href={SITE_CONFIG.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:text-white transition-colors min-h-[44px] py-1"
             >
-              <FaWhatsapp className="text-[#25D366] text-base" />
+              <FaWhatsapp className="text-[#25D366] text-base shrink-0" />
               <span>{SITE_CONFIG.whatsappNumber}</span>
             </a>
 
@@ -425,9 +426,9 @@ export default function ServiceList() {
 
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:text-white transition-colors min-h-[44px] py-1"
             >
-              <FaEnvelope className="text-white/70 text-sm" />
+              <FaEnvelope className="text-white/70 text-sm shrink-0" />
               <span>{SITE_CONFIG.email}</span>
             </a>
           </div>

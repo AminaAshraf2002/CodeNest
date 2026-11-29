@@ -53,14 +53,14 @@ export default function AllWorkPage() {
       />
 
       {/* 2. FILTER PILLS & PROJECTS SHOWCASE */}
-      <div className="max-w-[87.5rem] mx-auto w-full px-[5vw] pb-24 relative z-20">
+      <div className="max-w-[87.5rem] mx-auto w-full px-[5vw] pt-2 sm:pt-4 lg:pt-0 pb-16 sm:pb-24 relative z-20">
         <SectionHeader
           lightTitle="ALL"
           boldTitle="PROJECTS"
           subtitlePrefix="Explore production builds crafted for our"
           badgeText="CLIENTS"
           subtitleSuffix="worldwide"
-          className="mb-12 sm:mb-16"
+          className="mb-6 sm:mb-10 lg:mb-16"
         />
 
         {/* Filter Pills */}
@@ -68,7 +68,7 @@ export default function AllWorkPage() {
           data-anim="fade-down"
           role="tablist"
           aria-label="Filter Projects by Category"
-          className="flex flex-wrap items-center gap-2 sm:gap-3 mb-16 pb-2 border-b border-white/10"
+          className="flex flex-nowrap overflow-x-auto md:flex-wrap items-center gap-2 sm:gap-3 mb-8 sm:mb-12 lg:mb-16 pb-3 sm:pb-2 border-b border-white/10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-4 px-4 md:mx-0 md:px-0"
         >
           {CATEGORIES.map((cat) => {
             const count = categoryCounts[cat] || 0;
@@ -78,15 +78,18 @@ export default function AllWorkPage() {
                 key={cat}
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setSelectedCategory(cat)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a3b834] ${isActive
+                onClick={(e) => {
+                  setSelectedCategory(cat);
+                  e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                }}
+                className={`inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-full text-xs sm:text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a3b834] shrink-0 snap-start whitespace-nowrap ${isActive
                   ? "bg-[rgba(163,184,52,0.1)] border border-[rgba(163,184,52,0.55)] text-[#f4f4ef] shadow-[0_0_15px_rgba(163,184,52,0.15)] font-semibold"
                   : "bg-transparent border border-white/10 text-[rgba(244,244,239,0.6)] hover:border-white/20 hover:text-[#f4f4ef]"
                   }`}
               >
                 <span>{cat}</span>
                 <span
-                  className={`font-mono text-[0.6875rem] ${isActive ? "text-[#c4d84a]" : "opacity-50"
+                  className={`font-mono text-[0.6875rem] ${isActive ? "text-[#c4d84a]" : "text-white lg:opacity-50"
                     }`}
                 >
                   ({count})
@@ -96,10 +99,10 @@ export default function AllWorkPage() {
           })}
         </div>
 
-        {/* CARDLESS GRID: 2 columns on desktop (gap 56px vertical, 48px horizontal), 1 column under 760px */}
+        {/* CARDLESS GRID: 1 column on mobile, 2 columns on tablet and desktop */}
         <div
           data-anim-stagger="fade-up"
-          className="grid grid-cols-1 min-[760px]:grid-cols-2 gap-y-[3.5rem] gap-x-[3rem] justify-items-center"
+          className="grid grid-cols-1 md:grid-cols-2 gap-y-10 sm:gap-y-12 lg:gap-y-[3.5rem] gap-x-6 sm:gap-x-8 lg:gap-x-[3rem] justify-items-center"
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => (
@@ -226,7 +229,7 @@ export default function AllWorkPage() {
           <div className="relative z-10 mb-5 sm:mb-7 flex justify-start">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2.5 px-5 py-2 sm:py-2.5 rounded-full border border-white/20 bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/40 backdrop-blur-md transition-all duration-300 text-xs sm:text-sm text-white/90 hover:text-white shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
+              className="group inline-flex items-center gap-2.5 px-5 py-2 sm:py-2.5 min-h-[44px] rounded-full border border-white/20 bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/40 backdrop-blur-md transition-all duration-300 text-xs sm:text-sm text-white/90 hover:text-white shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               <span className="font-light tracking-wide">Let&apos;s talk now</span>

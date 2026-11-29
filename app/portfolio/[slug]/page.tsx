@@ -54,13 +54,13 @@ export default async function ProjectDetailPage({
   return (
     <div className="flex flex-col w-full">
       {/* Project Header */}
-      <section className="pt-20 pb-16 sm:pb-24 border-b border-white/10 bg-black relative">
+      <section className="pt-6 sm:pt-10 lg:pt-20 pb-12 sm:pb-24 border-b border-white/10 bg-black relative">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           {/* Breadcrumb / Back Link */}
           <Link
             data-anim="fade-down"
             href="/portfolio"
-            className="inline-flex items-center gap-2 text-xs font-mono text-brand-muted hover:text-olive-highlight transition-colors mb-8"
+            className="inline-flex items-center gap-2 min-h-[44px] text-xs font-mono text-brand-muted hover:text-olive-highlight transition-colors mb-4 sm:mb-8"
           >
             <span>←</span>
             <span>BACK TO ARCHIVE</span>
