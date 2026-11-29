@@ -277,7 +277,7 @@ export default function AgencyStatement() {
                     padding: "0",
                     transform: "scaleX(1.15)",
                     transformOrigin: "left center",
-                    textShadow: "0 10px 40px rgba(0,0,0,0.5)",
+                    textShadow: "none",
                   }}
                 >
                   {line.text}
