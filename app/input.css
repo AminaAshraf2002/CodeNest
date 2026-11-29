@@ -315,6 +315,18 @@ select:focus-visible {
   outline-offset: 3px;
 }
 
+/* Hide native iOS Safari media controls and playback button */
+video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+}
+
+video::-webkit-media-controls {
+  display: none !important;
+  opacity: 0 !important;
+}
+
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
 

@@ -5,8 +5,10 @@ import { gsap } from "gsap";
 
 export default function Preloader() {
   const [isVisible, setIsVisible] = useState(true);
+  const [showPosterFallback, setShowPosterFallback] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const posterRef = useRef<HTMLImageElement>(null);
   const hasExitedRef = useRef(false);
 
   useEffect(() => {
@@ -26,6 +28,7 @@ export default function Preloader() {
     const video = videoRef.current;
     let fallbackTimer: NodeJS.Timeout | null = null;
     let guardTimer: NodeJS.Timeout | null = null;
+    let fallbackDurationTimer: NodeJS.Timeout | null = null;
 
     // Preloader finishes with bottom-to-top slide curtain animation
     const handleExit = () => {
@@ -48,10 +51,24 @@ export default function Preloader() {
         },
       });
 
-      // 1. Video soft scale and fade
-      if (videoRef.current) {
+      // 1. Media soft scale and fade
+      const mediaEl = videoRef.current;
+      const posterEl = posterRef.current;
+      if (mediaEl) {
         tl.to(
-          videoRef.current,
+          mediaEl,
+          {
+            scale: 1.05,
+            opacity: 0,
+            duration: 0.45,
+            ease: "power2.out",
+          },
+          0
+        );
+      }
+      if (posterEl) {
+        tl.to(
+          posterEl,
           {
             scale: 1.05,
             opacity: 0,
@@ -75,31 +92,43 @@ export default function Preloader() {
     };
 
     if (video) {
-      // 100% silent - no audio, sound completely removed
+      // 100% silent - force mute in JS before playing (Rule 2)
       video.muted = true;
       video.defaultMuted = true;
       video.volume = 0;
       video.playbackRate = 1.0;
       video.playsInline = true;
       video.loop = false;
+      video.setAttribute("muted", "");
       video.setAttribute("playsinline", "");
       video.setAttribute("webkit-playsinline", "");
       video.setAttribute("x5-playsinline", "");
 
+      const handleAutoplayBlocked = () => {
+        // Fallback if play() is rejected (e.g. Low Power Mode):
+        // 1. Do NOT show the native play button.
+        // 2. Show the poster image of the logo instead (with same fade-in/fade-out).
+        // 3. Make sure the loader still finishes and hides itself after its normal duration.
+        setShowPosterFallback(true);
+        if (!fallbackDurationTimer && !hasExitedRef.current) {
+          fallbackDurationTimer = setTimeout(() => {
+            handleExit();
+          }, 3800);
+        }
+      };
+
       const startPlay = () => {
         if (!video || hasExitedRef.current) return;
         video.muted = true;
+        video.defaultMuted = true;
+        video.setAttribute("muted", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("webkit-playsinline", "");
+
         const playPromise = video.play();
         if (playPromise !== undefined) {
           playPromise.catch(() => {
-            // If autoplay is still deferred, try again on touch
-            const retry = () => {
-              if (video && !hasExitedRef.current) {
-                video.play().catch(() => {});
-              }
-              window.removeEventListener("touchstart", retry);
-            };
-            window.addEventListener("touchstart", retry, { once: true, passive: true });
+            handleAutoplayBlocked();
           });
         }
       };
@@ -110,12 +139,17 @@ export default function Preloader() {
 
       // Handle video playing duration guard
       const handlePlaying = () => {
+        if (fallbackDurationTimer) {
+          clearTimeout(fallbackDurationTimer);
+          fallbackDurationTimer = null;
+        }
+        setShowPosterFallback(false);
         const vid = videoRef.current;
         const duration =
           vid && vid.duration && !isNaN(vid.duration) ? vid.duration : 4.0;
         guardTimer = setTimeout(() => {
           handleExit();
-        }, (duration + 0.5) * 1000);
+        }, (duration + 0.3) * 1000);
       };
 
       video.addEventListener("playing", handlePlaying, { once: true });
@@ -131,6 +165,7 @@ export default function Preloader() {
     return () => {
       if (fallbackTimer) clearTimeout(fallbackTimer);
       if (guardTimer) clearTimeout(guardTimer);
+      if (fallbackDurationTimer) clearTimeout(fallbackDurationTimer);
       document.body.style.overflow = "";
     };
   }, []);
@@ -169,7 +204,7 @@ export default function Preloader() {
     >
       <style>{`
         video::-webkit-media-controls { display: none !important; opacity: 0 !important; }
-        video::-webkit-media-controls-start-playback-button { display: none !important; opacity: 0 !important; }
+        video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; opacity: 0 !important; }
         video::-webkit-media-controls-play-button { display: none !important; opacity: 0 !important; }
         video::-webkit-media-controls-panel { display: none !important; opacity: 0 !important; }
         video::-webkit-media-controls-enclosure { display: none !important; opacity: 0 !important; }
@@ -180,11 +215,11 @@ export default function Preloader() {
         <video
           ref={videoRef}
           src="/motion.mp4"
+          poster="/motion-poster.webp"
           autoPlay
           muted
           playsInline
           preload="auto"
-          controls={false}
           controlsList="nodownload noplaybackrate nofullscreen noremoteplayback"
           disablePictureInPicture
           disableRemotePlayback
@@ -196,10 +231,24 @@ export default function Preloader() {
             }
           }}
           onError={() => {
+            setShowPosterFallback(true);
             setTimeout(handleManualExit, 500);
           }}
-          className="w-full h-full object-contain pointer-events-none select-none"
+          className={`w-full h-full object-contain pointer-events-none select-none transition-opacity duration-300 ${
+            showPosterFallback ? "opacity-0" : "opacity-100"
+          }`}
+          style={{ pointerEvents: "none" }}
         />
+
+        {showPosterFallback && (
+          <img
+            ref={posterRef}
+            src="/motion-poster.webp"
+            alt="CodeNest"
+            className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none"
+            style={{ pointerEvents: "none" }}
+          />
+        )}
       </div>
 
       {/* Soft radial vignette overlay so no video edge shows */}
