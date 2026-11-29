@@ -44,7 +44,7 @@ export default function DisciplinesSection() {
             </div>
 
             <span className="font-mono text-[0.625rem] sm:text-xs uppercase tracking-wider text-white/40">
-              codenest.studio // disciplines
+              codenest.design // disciplines
             </span>
           </div>
 

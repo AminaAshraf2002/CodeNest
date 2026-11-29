@@ -9,6 +9,7 @@ import {
   FaPhone,
   FaLocationDot,
   FaCheck,
+  FaFacebook,
 } from "react-icons/fa6";
 import { FiArrowUpRight, FiChevronDown } from "react-icons/fi";
 import { SITE_CONFIG } from "@/data/site";
@@ -272,6 +273,16 @@ export default function ContactPageContent() {
                 </a>
 
                 <a
+                  href={SITE_CONFIG.facebookLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-white/10 bg-white/[0.04] flex items-center justify-center text-white/80 hover:text-[#1877F2] hover:border-white/30 transition-all hover:scale-105 cursor-pointer"
+                >
+                  <FaFacebook className="text-base" />
+                </a>
+
+                <a
                   href={`mailto:${SITE_CONFIG.email}`}
                   aria-label="Email"
                   className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-white/10 bg-white/[0.04] flex items-center justify-center text-white/80 hover:text-white hover:border-white/30 transition-all hover:scale-105 cursor-pointer"
@@ -504,7 +515,7 @@ export default function ContactPageContent() {
                   Our location
                 </span>
                 <span className="text-sm font-medium text-white block">
-                  India &amp; UAE (Remote Studio)
+                  India &amp; UAE (Remote)
                 </span>
               </div>
             </div>

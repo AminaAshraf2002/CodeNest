@@ -1,8 +1,8 @@
 export const SITE_CONFIG = {
   name: "CodeNest Creative Technology",
   shortName: "CodeNest",
-  descriptor: "Creative Technology Studio",
-  role: "Independent creative technology studio serving businesses in India and the UAE.",
+  descriptor: "Creative Technology",
+  role: "Independent creative technology serving businesses in India and the UAE.",
   tagline: "Ideas into digital experiences.",
   heroHeadline: "We design. We develop. We create.",
   primaryCta: "Get a Free Quote",
@@ -13,6 +13,7 @@ export const SITE_CONFIG = {
   whatsappLink: "https://wa.me/971522953757?text=Hi%20CodeNest,%20I%20would%20like%20to%20discuss%20a%20new%20project.",
   instagramHandle: "codenest.design",
   instagramLink: "https://www.instagram.com/codenest.design",
+  facebookLink: "https://www.facebook.com/share/1VGfvZ8cdX/?mibextid=wwXIfr",
   marqueeItems: [
     "Next.js",
     "E-commerce",

@@ -494,7 +494,7 @@ export default function Hero() {
                     className="text-[11px] uppercase tracking-[0.22em] text-[#888895]"
                     style={{ ...INTER_STYLE, fontWeight: 400 }}
                   >
-                    CREATIVE TECHNOLOGY STUDIO
+                    CREATIVE TECHNOLOGY
                   </span>
                 </div>
 

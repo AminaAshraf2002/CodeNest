@@ -246,13 +246,13 @@ export default function AllWorkPage() {
             }}
           />
 
-          {/* Bottom Row: Studio Handle on Right */}
+          {/* Bottom Row: Handle on Right */}
           <div className="relative z-10 flex justify-end text-[0.6875rem] sm:text-xs font-mono text-white/50">
             <a
-              href="mailto:hi@codenest.studio"
+              href="mailto:codenest.creative@gmail.com"
               className="hover:text-white transition-colors"
             >
-              @codenest.studio
+              @codenest.design
             </a>
           </div>
         </section>

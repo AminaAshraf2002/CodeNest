@@ -8,11 +8,11 @@ import HowWeWork from "@/components/process/HowWeWork";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "CodeNest — Creative Technology Studio | India & UAE",
+  title: "CodeNest — Creative Technology | India & UAE",
   description:
-    "Creative technology studio building custom Next.js websites, Shopify & WordPress e-commerce, and 3D web experiences in India and the UAE. Basic SEO included.",
+    "Creative technology building custom Next.js websites, Shopify & WordPress e-commerce, and 3D web experiences in India and the UAE. Basic SEO included.",
   openGraph: {
-    title: "CodeNest — Creative Technology Studio",
+    title: "CodeNest — Creative Technology",
     description: "Ideas into digital experiences. Serving businesses in India and the UAE.",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CodeNest Creative Technology" }],
   },

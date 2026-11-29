@@ -37,7 +37,7 @@ export default function Footer() {
             </p>
 
             <p className="text-sm text-brand-muted leading-relaxed max-w-sm mb-6">
-              Independent creative technology studio serving ambitious businesses across India and the United Arab Emirates. Dedicated to modern Next.js architecture, bespoke design, and digital commerce.
+              Independent creative technology serving ambitious businesses across India and the United Arab Emirates. Dedicated to modern Next.js architecture, bespoke design, and digital commerce.
             </p>
 
             <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-xs font-mono text-white/80 whitespace-normal max-w-full">
@@ -104,6 +104,19 @@ export default function Footer() {
                   className="text-sm text-brand-text hover:text-white transition-colors inline-flex items-center gap-1 break-words max-w-full min-h-[44px] py-1"
                 >
                   <span className="break-words">@{SITE_CONFIG.instagramHandle}</span>
+                  <FiArrowUpRight className="text-xs text-white shrink-0 inline-block" aria-hidden="true" />
+                </a>
+              </div>
+
+              <div>
+                <span className="block text-xs text-brand-muted font-mono mb-0.5">Facebook</span>
+                <a
+                  href={SITE_CONFIG.facebookLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-brand-text hover:text-white transition-colors inline-flex items-center gap-1 break-words max-w-full min-h-[44px] py-1"
+                >
+                  <span className="break-words">CodeNest</span>
                   <FiArrowUpRight className="text-xs text-white shrink-0 inline-block" aria-hidden="true" />
                 </a>
               </div>

@@ -4,7 +4,7 @@ import React, { useRef, useEffect } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FaInstagram, FaWhatsapp, FaEnvelope } from "react-icons/fa6";
+import { FaInstagram, FaWhatsapp, FaEnvelope, FaFacebook } from "react-icons/fa6";
 import { FiCheck } from "react-icons/fi";
 import { SITE_CONFIG } from "@/data/site";
 
@@ -409,6 +409,18 @@ export default function ServiceList() {
             >
               <FaInstagram className="text-white/70 text-base shrink-0" />
               <span>@{SITE_CONFIG.instagramHandle}</span>
+            </a>
+
+            <span className="hidden sm:inline w-[1px] h-3.5 bg-white/15" />
+
+            <a
+              href={SITE_CONFIG.facebookLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:text-white transition-colors min-h-[44px] py-1"
+            >
+              <FaFacebook className="text-[#1877F2] text-base shrink-0" />
+              <span>Facebook</span>
             </a>
 
             <span className="hidden sm:inline w-[1px] h-3.5 bg-white/15" />

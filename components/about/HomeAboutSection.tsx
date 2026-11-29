@@ -52,7 +52,7 @@ export default function HomeAboutSection() {
           {/* Left Column: Brand Story & Manifesto */}
           <div className="lg:col-span-5 space-y-6">
             <p className="text-lg text-brand-text font-normal leading-relaxed">
-              CodeNest is an independent creative technology studio. We work directly with ambitious businesses, founders, and brand directors to turn ideas into digital experiences.
+              CodeNest Creative Technology works directly with ambitious businesses, founders, and brand directors to turn ideas into digital experiences.
             </p>
             <p className="text-sm sm:text-base text-brand-muted leading-relaxed">
               Too often, modern web development gets trapped in excessive management overhead, generic templates, and brittle dependencies. We eliminate that friction. When you work with CodeNest, you collaborate directly with our team engineering your platform from typography to deployment.
@@ -60,7 +60,7 @@ export default function HomeAboutSection() {
             <div className="pt-2">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-olive-main/30 bg-olive-deep/20 text-xs font-mono text-olive-highlight">
                 <span className="w-1.5 h-1.5 rounded-full bg-olive-highlight animate-pulse" />
-                Creative Technology Studio &bull; India &amp; UAE Focus
+                Creative Technology &bull; India &amp; UAE Focus
               </div>
             </div>
           </div>

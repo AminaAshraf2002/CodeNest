@@ -2,7 +2,7 @@
 
 import React, { useRef, useEffect } from "react";
 import Link from "next/link";
-import { FaWhatsapp, FaInstagram, FaEnvelope } from "react-icons/fa6";
+import { FaWhatsapp, FaInstagram, FaEnvelope, FaFacebook } from "react-icons/fa6";
 import { SITE_CONFIG } from "@/data/site";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -55,6 +55,15 @@ export default function ContactCta() {
                 <FaInstagram className="text-base" />
               </a>
               <a
+                href={SITE_CONFIG.facebookLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:text-[#1877F2] hover:scale-110 transition-all cursor-pointer"
+              >
+                <FaFacebook className="text-base" />
+              </a>
+              <a
                 href={`mailto:${SITE_CONFIG.email}`}
                 aria-label="Email"
                 className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:text-white hover:scale-110 transition-all cursor-pointer"
@@ -70,12 +79,12 @@ export default function ContactCta() {
           {/* Vertical divider on desktop (640px and above) */}
           <span className="hidden sm:block w-px h-3.5 bg-white/20" />
 
-          {/* CodeNest Studio label */}
+          {/* CodeNest Creative Technology label */}
           <span
             style={FONT}
             className="text-white/90 [font-size:0.875rem] font-medium text-center w-full sm:w-auto"
           >
-            CodeNest Studio
+            CodeNest Creative Technology
           </span>
         </div>
       </div>

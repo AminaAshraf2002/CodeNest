@@ -13,11 +13,11 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://codenest.design";
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "CodeNest — Creative Technology Studio | India & UAE",
+    default: "CodeNest — Creative Technology | India & UAE",
     template: "%s | CodeNest",
   },
   description:
-    "Independent creative technology studio building custom Next.js websites, Shopify, WordPress & dynamic web applications in India and UAE. Basic SEO included.",
+    "Independent creative technology building custom Next.js websites, Shopify, WordPress & dynamic web applications in India and UAE. Basic SEO included.",
   keywords: [
     "website developer in India",
     "e-commerce website development India",
@@ -55,20 +55,20 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: baseUrl,
     siteName: "CodeNest Creative Technology",
-    title: "CodeNest — Creative Technology Studio | India & UAE",
+    title: "CodeNest — Creative Technology | India & UAE",
     description: "Ideas into digital experiences. Serving businesses in India and the UAE.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "CodeNest Creative Technology Studio",
+        alt: "CodeNest Creative Technology",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CodeNest — Creative Technology Studio | India & UAE",
+    title: "CodeNest — Creative Technology | India & UAE",
     description: "Ideas into digital experiences. Serving businesses in India and the UAE.",
     images: ["/og-image.png"],
   },
@@ -87,7 +87,7 @@ const jsonLdProfessionalService = {
   logo: `${baseUrl}/logo.png`,
   image: `${baseUrl}/og-image.png`,
   description:
-    "Independent creative technology studio building custom Next.js websites, Shopify & WordPress stores, dynamic web applications, and 3D web experiences in India and the UAE. Basic SEO included free with every website.",
+    "Independent creative technology building custom Next.js websites, Shopify & WordPress stores, dynamic web applications, and 3D web experiences in India and the UAE. Basic SEO included free with every website.",
   email: "codenest.creative@gmail.com",
   telephone: "+971522953757",
   areaServed: [
