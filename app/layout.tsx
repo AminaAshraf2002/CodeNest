@@ -65,7 +65,7 @@ export const metadata: Metadata = {
         url: "https://www.codenestofficial.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "CodeNest Creative Technology",
+        alt: "CodeNest Creative Technology: Ideas into digital experiences",
       },
     ],
   },

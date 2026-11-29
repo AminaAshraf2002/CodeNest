@@ -18,7 +18,14 @@ export const metadata: Metadata = {
     title: "CodeNest — Creative Technology",
     description: "Ideas into digital experiences. Serving businesses in India and the UAE.",
     url: "https://www.codenestofficial.com",
-    images: [{ url: "https://www.codenestofficial.com/og-image.png", width: 1200, height: 630, alt: "CodeNest Creative Technology" }],
+    images: [
+      {
+        url: "https://www.codenestofficial.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "CodeNest Creative Technology: Ideas into digital experiences",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",

@@ -17,7 +17,14 @@ export const metadata: Metadata = {
     title: "Web Design & Development Services | CodeNest",
     description: "E-commerce, Shopify, WordPress, dynamic websites & custom software. Basic SEO included free.",
     url: "https://www.codenestofficial.com/services",
-    images: [{ url: "https://www.codenestofficial.com/og-image.png", width: 1200, height: 630, alt: "CodeNest Services" }],
+    images: [
+      {
+        url: "https://www.codenestofficial.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "CodeNest Creative Technology: Ideas into digital experiences",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
