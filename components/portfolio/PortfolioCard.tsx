@@ -72,7 +72,7 @@ export default function PortfolioCard({ project }: { project: Project }) {
               <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
             </div>
             <div className="px-3 py-0.5 rounded-full bg-white/5 text-[0.625rem] font-mono text-brand-muted truncate max-w-[11.25rem]">
-              https://{project.slug}.codenest.dev
+              https://www.codenestofficial.com
             </div>
             <div className="w-6" />
           </div>
@@ -197,7 +197,7 @@ export default function PortfolioCard({ project }: { project: Project }) {
         </div>
 
         <Link
-          href={`/portfolio/${project.slug}`}
+          href={`/work/${project.slug}`}
           className="btn-secondary w-full text-center text-xs justify-center py-2.5 mt-1 inline-flex items-center gap-1.5"
         >
           <span>Explore Case Study</span>

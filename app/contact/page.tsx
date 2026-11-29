@@ -7,10 +7,20 @@ export const metadata: Metadata = {
   title: "Contact Us — Get a Free Website Quote | CodeNest",
   description:
     "Get in touch with CodeNest for a free consultation and fixed quote. Reach us on WhatsApp at +971 52 295 3757 or email codenest.creative@gmail.com.",
+  alternates: {
+    canonical: "https://www.codenestofficial.com/contact",
+  },
   openGraph: {
     title: "Contact Us — Get a Free Website Quote | CodeNest",
     description: "Get in touch for a free consultation and fixed quote for your business website.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Contact CodeNest" }],
+    url: "https://www.codenestofficial.com/contact",
+    images: [{ url: "https://www.codenestofficial.com/og-image.png", width: 1200, height: 630, alt: "Contact CodeNest" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Us — Get a Free Website Quote | CodeNest",
+    description: "Get in touch with CodeNest for a free consultation and fixed quote. Reach us on WhatsApp at +971 52 295 3757 or email codenest.creative@gmail.com.",
+    images: ["https://www.codenestofficial.com/og-image.png"],
   },
 };
 

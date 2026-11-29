@@ -29,6 +29,21 @@ export async function generateMetadata({
   return {
     title: `${project.title} — ${project.category} | Case Study`,
     description: project.summary,
+    alternates: {
+      canonical: `https://www.codenestofficial.com/work/${slug}`,
+    },
+    openGraph: {
+      title: `${project.title} — ${project.category} | Case Study`,
+      description: project.summary,
+      url: `https://www.codenestofficial.com/work/${slug}`,
+      images: [{ url: "https://www.codenestofficial.com/og-image.png", width: 1200, height: 630, alt: project.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — ${project.category} | Case Study`,
+      description: project.summary,
+      images: ["https://www.codenestofficial.com/og-image.png"],
+    },
   };
 }
 
@@ -60,7 +75,7 @@ export default async function ProjectDetailPage({
           {/* Breadcrumb / Back Link */}
           <Link
             data-anim="fade-down"
-            href="/portfolio"
+            href="/work"
             className="inline-flex items-center gap-2 min-h-[44px] text-xs font-mono text-brand-muted hover:text-olive-highlight transition-colors mb-4 sm:mb-8"
           >
             <FiArrowLeft className="inline-block" aria-hidden="true" />
@@ -219,7 +234,7 @@ export default async function ProjectDetailPage({
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex items-center justify-between flex-wrap gap-6">
             <Link
-              href={`/portfolio/${prevProject.slug}`}
+              href={`/work/${prevProject.slug}`}
               className="flex flex-col group text-left"
             >
               <span className="text-[0.6875rem] font-mono text-brand-muted mb-1 group-hover:text-olive-highlight transition-colors inline-flex items-center gap-1">
@@ -232,7 +247,7 @@ export default async function ProjectDetailPage({
             </Link>
 
             <Link
-              href={`/portfolio/${nextProject.slug}`}
+              href={`/work/${nextProject.slug}`}
               className="flex flex-col group text-right ml-auto"
             >
               <span className="text-[0.6875rem] font-mono text-brand-muted mb-1 group-hover:text-olive-highlight transition-colors inline-flex items-center gap-1 justify-end">

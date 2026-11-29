@@ -282,7 +282,7 @@ if __name__ == "__main__":
     create_mockup(
         screenshot_path="public/work/velvet-key-properties.png",
         output_path="public/services/web.jpg",
-        url_text="codenest.dev/luxury-architecture-platform",
+        url_text="codenestofficial.com/luxury-architecture-platform",
         badge_tag="NEXT.JS 15 // SUB-0.8s",
         floating_pill_top="⚡ Sub-0.8s Page Load",
         floating_card_bottom=("Production Next.js / React / Angular", "Enterprise SEO & Core Web Vitals Audit")
@@ -292,7 +292,7 @@ if __name__ == "__main__":
     create_mockup(
         screenshot_path="public/work/miracle-feng-shui.png",
         output_path="public/services/3d.jpg",
-        url_text="codenest.dev/spatial-webgl-interactive",
+        url_text="codenestofficial.com/spatial-webgl-interactive",
         badge_tag="THREE.JS // WEBGL // 60 FPS",
         floating_pill_top="✦ 60 FPS WebGL Motion",
         floating_card_bottom=("Spatial 3D Experiences & Shaders", "GSAP ScrollTrigger Choreography")
@@ -322,7 +322,7 @@ if __name__ == "__main__":
     create_mockup(
         screenshot_path="",
         output_path="public/services/speed.jpg",
-        url_text="ops.codenest.dev/performance-telemetry",
+        url_text="ops.codenestofficial.com/performance-telemetry",
         badge_tag="LIGHTHOUSE 100 // 99.9% UPTIME",
         floating_pill_top="⚡ 100/100 Core Web Vitals",
         floating_card_bottom=("Global Edge CDN (Vercel / Cloudflare)", "Monthly Performance Audits & WhatsApp Support"),

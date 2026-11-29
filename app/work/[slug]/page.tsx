@@ -29,9 +29,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
+    alternates: {
+      canonical: `https://www.codenestofficial.com/work/${slug}`,
+    },
     openGraph: {
       title,
       description,
+      url: `https://www.codenestofficial.com/work/${slug}`,
       images: [
         {
           url: project.img,
@@ -40,6 +44,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           alt: `${project.title} ${project.category} case study`,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [project.img],
     },
   };
 }

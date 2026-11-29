@@ -11,10 +11,20 @@ export const metadata: Metadata = {
   title: "CodeNest — Creative Technology | India & UAE",
   description:
     "Creative technology building custom Next.js websites, Shopify & WordPress e-commerce, and 3D web experiences in India and the UAE. Basic SEO included.",
+  alternates: {
+    canonical: "https://www.codenestofficial.com",
+  },
   openGraph: {
     title: "CodeNest — Creative Technology",
     description: "Ideas into digital experiences. Serving businesses in India and the UAE.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CodeNest Creative Technology" }],
+    url: "https://www.codenestofficial.com",
+    images: [{ url: "https://www.codenestofficial.com/og-image.png", width: 1200, height: 630, alt: "CodeNest Creative Technology" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CodeNest — Creative Technology | India & UAE",
+    description: "Creative technology building custom Next.js websites, Shopify & WordPress e-commerce, and 3D web experiences in India and the UAE. Basic SEO included.",
+    images: ["https://www.codenestofficial.com/og-image.png"],
   },
 };
 

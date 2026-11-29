@@ -8,10 +8,13 @@ import SmoothScroll from "@/components/providers/SmoothScroll";
 import ScrollAnimations from "@/components/animations/ScrollAnimations";
 import { FAQS } from "@/data/faqs";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://codenest.design";
+const baseUrl = "https://www.codenestofficial.com";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
+  metadataBase: new URL("https://www.codenestofficial.com"),
+  alternates: {
+    canonical: "https://www.codenestofficial.com",
+  },
   title: {
     default: "CodeNest — Creative Technology | India & UAE",
     template: "%s | CodeNest",
@@ -53,13 +56,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: baseUrl,
+    url: "https://www.codenestofficial.com",
     siteName: "CodeNest Creative Technology",
     title: "CodeNest — Creative Technology | India & UAE",
     description: "Ideas into digital experiences. Serving businesses in India and the UAE.",
     images: [
       {
-        url: "/og-image.png",
+        url: "https://www.codenestofficial.com/og-image.png",
         width: 1200,
         height: 630,
         alt: "CodeNest Creative Technology",
@@ -70,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "CodeNest — Creative Technology | India & UAE",
     description: "Ideas into digital experiences. Serving businesses in India and the UAE.",
-    images: ["/og-image.png"],
+    images: ["https://www.codenestofficial.com/og-image.png"],
   },
   robots: {
     index: true,
@@ -83,9 +86,9 @@ const jsonLdProfessionalService = {
   "@type": "ProfessionalService",
   name: "CodeNest Creative Technology",
   alternateName: "CodeNest",
-  url: baseUrl,
-  logo: `${baseUrl}/logo.png`,
-  image: `${baseUrl}/og-image.png`,
+  url: "https://www.codenestofficial.com",
+  logo: "https://www.codenestofficial.com/logo.png",
+  image: "https://www.codenestofficial.com/og-image.png",
   description:
     "Independent creative technology building custom Next.js websites, Shopify & WordPress stores, dynamic web applications, and 3D web experiences in India and the UAE. Basic SEO included free with every website.",
   email: "codenest.creative@gmail.com",
@@ -94,7 +97,10 @@ const jsonLdProfessionalService = {
     { "@type": "Country", "name": "India" },
     { "@type": "Country", "name": "United Arab Emirates" },
   ],
-  sameAs: ["https://www.instagram.com/codenest.design"],
+  sameAs: [
+    "https://www.instagram.com/codenest.design",
+    "https://www.facebook.com/share/1VGfvZ8cdX/?mibextid=wwXIfr",
+  ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Creative Technology Services",

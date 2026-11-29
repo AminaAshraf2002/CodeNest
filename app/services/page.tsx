@@ -10,10 +10,20 @@ export const metadata: Metadata = {
   title: "Web Design & Development Services | CodeNest",
   description:
     "E-commerce, Shopify, WordPress, dynamic websites & custom software for businesses in India & UAE. Basic SEO included free with every website.",
+  alternates: {
+    canonical: "https://www.codenestofficial.com/services",
+  },
   openGraph: {
     title: "Web Design & Development Services | CodeNest",
     description: "E-commerce, Shopify, WordPress, dynamic websites & custom software. Basic SEO included free.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CodeNest Services" }],
+    url: "https://www.codenestofficial.com/services",
+    images: [{ url: "https://www.codenestofficial.com/og-image.png", width: 1200, height: 630, alt: "CodeNest Services" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Web Design & Development Services | CodeNest",
+    description: "E-commerce, Shopify, WordPress, dynamic websites & custom software for businesses in India & UAE. Basic SEO included free with every website.",
+    images: ["https://www.codenestofficial.com/og-image.png"],
   },
 };
 

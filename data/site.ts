@@ -1,4 +1,5 @@
 export const SITE_CONFIG = {
+  siteUrl: "https://www.codenestofficial.com",
   name: "CodeNest Creative Technology",
   shortName: "CodeNest",
   descriptor: "Creative Technology",

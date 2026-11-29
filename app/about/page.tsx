@@ -10,6 +10,21 @@ export const metadata: Metadata = {
   title: "About Us — Creative Technology | CodeNest",
   description:
     "CodeNest Creative Technology serves businesses in India and the UAE. Learn about our story, process, and client-first values.",
+  alternates: {
+    canonical: "https://www.codenestofficial.com/about",
+  },
+  openGraph: {
+    title: "About Us — Creative Technology | CodeNest",
+    description: "CodeNest Creative Technology serves businesses in India and the UAE. Learn about our story, process, and client-first values.",
+    url: "https://www.codenestofficial.com/about",
+    images: [{ url: "https://www.codenestofficial.com/og-image.png", width: 1200, height: 630, alt: "About CodeNest" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Us — Creative Technology | CodeNest",
+    description: "CodeNest Creative Technology serves businesses in India and the UAE. Learn about our story, process, and client-first values.",
+    images: ["https://www.codenestofficial.com/og-image.png"],
+  },
 };
 
 export default function AboutPage() {
