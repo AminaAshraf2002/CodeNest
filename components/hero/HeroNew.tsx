@@ -12,6 +12,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FaGlobe, FaCode, FaLayerGroup, FaArrowRight } from "react-icons/fa6";
+import { FiArrowUpRight } from "react-icons/fi";
 import type { HeroCanvasHandle } from "./HeroCanvas";
 
 /* dynamically import the Three.js canvas (SSR off) */
@@ -596,9 +597,7 @@ export default function Hero() {
                 style={{ ...INTER_STYLE, fontWeight: 400 }}
               >
                 <span>Let&apos;s Build Together</span>
-                <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
-                  ↗
-                </span>
+                <FiArrowUpRight className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 inline-block" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -671,9 +670,7 @@ export default function Hero() {
               style={{ ...SPACE_GROTESK_STYLE, fontWeight: 500 }}
             >
               <span>View Our Work</span>
-              <span className="transition-transform duration-300 group-hover:translate-x-1">
-                ↗
-              </span>
+              <FiArrowUpRight className="transition-transform duration-300 group-hover:translate-x-1 inline-block" aria-hidden="true" />
             </a>
           </div>
         </div>

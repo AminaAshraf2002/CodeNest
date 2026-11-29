@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { FiArrowUpRight } from "react-icons/fi";
 import { SERVICES } from "@/data/services";
 import SectionHeader from "@/components/ui/SectionHeader";
 
@@ -139,7 +140,7 @@ export default function DisciplinesSection() {
                             className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] sm:text-xs tracking-wider uppercase text-white/70 hover:text-white transition-colors min-h-[44px] py-1"
                           >
                             <span>GET A FREE QUOTE</span>
-                            <span className="text-white">↗</span>
+                            <FiArrowUpRight className="text-white inline-block" aria-hidden="true" />
                           </Link>
                         </div>
                       </div>

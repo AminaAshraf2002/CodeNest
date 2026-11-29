@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { FiArrowUpRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -73,7 +74,7 @@ export default function WorkSection() {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/20 bg-white/[0.04] text-xs font-mono text-white/80 hover:text-white hover:border-white/40 transition-all hover:scale-105"
           >
             <span>View all projects</span>
-            <span>↗</span>
+            <FiArrowUpRight className="inline-block" aria-hidden="true" />
           </Link>
         </div>
 
@@ -162,7 +163,7 @@ export default function WorkSection() {
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-full font-heading font-bold text-black text-sm shadow-[0_10px_30px_-8px_rgba(255,255,255,0.3)] hover:scale-[1.04] active:scale-[0.98] transition-transform duration-200 bg-white hover:bg-[#EDEDED]"
                   >
                     <span>View project</span>
-                    <span className="text-base leading-none">↗</span>
+                    <FiArrowUpRight className="text-base leading-none inline-block" aria-hidden="true" />
                   </Link>
                 </motion.div>
               </AnimatePresence>
@@ -180,7 +181,7 @@ export default function WorkSection() {
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-[#0B0D08]/80 hover:bg-white/[0.06] hover:border-white/30 transition-all text-xs font-mono text-[rgba(244,244,239,0.7)] hover:text-[#f4f4ef] shadow-sm"
               >
                 <span>See all {PROJECTS.length} projects</span>
-                <span className="text-white">↗</span>
+                <FiArrowUpRight className="text-white inline-block" aria-hidden="true" />
               </Link>
             </div>
           </div>

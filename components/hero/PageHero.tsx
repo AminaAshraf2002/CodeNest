@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { gsap } from "gsap";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { barlowCondensed } from "@/lib/fonts";
+import { FiArrowDownRight } from "react-icons/fi";
 import type { PageHeroAnimationVariant } from "./PageHero3DCanvas";
 
 // Dynamically import Three.js 3D canvas (SSR disabled)
@@ -139,7 +140,7 @@ export default function PageHero({
 
               {/* Downward Arrow Circular Badge matching reference pin */}
               <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white text-black flex items-center justify-center font-bold text-lg sm:text-2xl shadow-2xl flex-shrink-0 hover:scale-105 transition-transform select-none">
-                ↘
+                <FiArrowDownRight aria-hidden="true" />
               </div>
             </div>
           </div>

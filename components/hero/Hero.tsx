@@ -9,6 +9,7 @@ import React, {
 } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { FiArrowUpRight } from "react-icons/fi";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { barlowCondensed } from "@/lib/fonts";
@@ -513,9 +514,7 @@ export default function Hero() {
                 style={INTER_400}
               >
                 <span>Let&apos;s Build Together</span>
-                <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
-                  ↗
-                </span>
+                <FiArrowUpRight className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 inline-block" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -565,7 +564,7 @@ export default function Hero() {
                 style={INTER_400}
               >
                 <span>Get a Free Quote</span>
-                <span className="transition-transform group-hover:translate-x-1">↗</span>
+                <FiArrowUpRight className="transition-transform group-hover:translate-x-1 inline-block" aria-hidden="true" />
               </Link>
             </div>
 
@@ -619,9 +618,7 @@ export default function Hero() {
                     >
                       {card.id}<span className="hidden sm:inline"> // {card.category}</span>
                     </span>
-                    <span className="text-xs text-[#888895] group-hover:text-[#9BB835] group-hover:translate-x-0.5 transition-all">
-                      ↗
-                    </span>
+                    <FiArrowUpRight className="text-xs text-[#888895] group-hover:text-[#9BB835] group-hover:translate-x-0.5 transition-all inline-block" aria-hidden="true" />
                   </div>
                   <div
                     className="text-xs sm:text-[0.8125rem] text-[#F5F3FA] mt-0.5 group-hover:text-white font-medium"
@@ -681,9 +678,7 @@ export default function Hero() {
               style={SPACE_GROTESK_500}
             >
               <span>View Our Work</span>
-              <span className="transition-transform duration-300 group-hover:translate-x-1">
-                ↗
-              </span>
+              <FiArrowUpRight className="transition-transform duration-300 group-hover:translate-x-1 inline-block" aria-hidden="true" />
             </a>
           </div>
         </div>

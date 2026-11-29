@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   role: "Independent creative technology studio serving businesses in India and the UAE.",
   tagline: "Ideas into digital experiences.",
   heroHeadline: "We design. We develop. We create.",
-  primaryCta: "Get a Free Quote ↗",
+  primaryCta: "Get a Free Quote",
   regions: ["India", "UAE"],
   email: "codenest.creative@gmail.com",
   whatsappNumber: "+971 52 295 3757",

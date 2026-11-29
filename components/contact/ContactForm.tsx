@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
+import { FiCheck, FiArrowUpRight } from "react-icons/fi";
 
 export default function ContactForm() {
   const searchParams = useSearchParams();
@@ -139,7 +140,7 @@ export default function ContactForm() {
       {status.type === "success" ? (
         <div className="p-8 sm:p-10 rounded-2xl border border-olive-main/40 bg-olive-deep/20 text-center space-y-4">
           <div className="w-12 h-12 rounded-full bg-olive-main/30 border border-olive-highlight text-olive-highlight flex items-center justify-center mx-auto text-xl font-bold">
-            ✓
+            <FiCheck className="inline-block text-xl" aria-hidden="true" />
           </div>
           <h3 className="font-heading font-bold text-2xl text-brand-text">
             Enquiry Received
@@ -347,7 +348,14 @@ export default function ContactForm() {
             disabled={submitting}
             className="btn-primary w-full py-4 text-sm justify-center cursor-pointer disabled:opacity-50"
           >
-            {submitting ? "Sending Enquiry..." : "Submit Project Enquiry ↗"}
+            {submitting ? (
+              "Sending Enquiry..."
+            ) : (
+              <span className="inline-flex items-center justify-center gap-1.5">
+                Submit Project Enquiry
+                <FiArrowUpRight className="inline-block" aria-hidden="true" />
+              </span>
+            )}
           </button>
         </form>
       )}

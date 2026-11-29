@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/data/site";
 import Logo from "@/components/Logo";
+import { FiArrowUpRight, FiArrowUp } from "react-icons/fi";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/lib/useReducedMotion";
@@ -58,9 +59,7 @@ export default function Footer() {
                     className="text-sm text-brand-text/80 hover:text-white transition-colors inline-flex items-center gap-1 group py-1.5 min-h-[44px]"
                   >
                     <span>{link.label}</span>
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity text-xs text-white">
-                      ↗
-                    </span>
+                    <FiArrowUpRight className="opacity-0 group-hover:opacity-100 transition-opacity text-xs text-white inline-block" aria-hidden="true" />
                   </Link>
                 </li>
               ))}
@@ -92,7 +91,7 @@ export default function Footer() {
                   className="text-sm text-brand-text hover:text-white transition-colors inline-flex items-center gap-1 break-words max-w-full min-h-[44px] py-1"
                 >
                   <span className="break-words">{SITE_CONFIG.whatsappNumber}</span>
-                  <span className="text-xs text-white shrink-0">↗</span>
+                  <FiArrowUpRight className="text-xs text-white shrink-0 inline-block" aria-hidden="true" />
                 </a>
               </div>
 
@@ -105,7 +104,7 @@ export default function Footer() {
                   className="text-sm text-brand-text hover:text-white transition-colors inline-flex items-center gap-1 break-words max-w-full min-h-[44px] py-1"
                 >
                   <span className="break-words">@{SITE_CONFIG.instagramHandle}</span>
-                  <span className="text-xs text-white shrink-0">↗</span>
+                  <FiArrowUpRight className="text-xs text-white shrink-0 inline-block" aria-hidden="true" />
                 </a>
               </div>
 
@@ -140,7 +139,7 @@ export default function Footer() {
               aria-label="Back to top"
             >
               <span>TOP</span>
-              <span>↑</span>
+              <FiArrowUp className="inline-block" aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FaInstagram, FaWhatsapp, FaEnvelope } from "react-icons/fa6";
+import { FiCheck } from "react-icons/fi";
 import { SITE_CONFIG } from "@/data/site";
 
 const SERVICE_ITEMS = [
@@ -386,7 +387,7 @@ export default function ServiceList() {
         >
           <div className="flex items-center gap-1.5 text-xs sm:text-sm uppercase tracking-widest text-white/60 font-mono">
             <span>Make Your</span>
-            <span className="text-white font-bold text-sm sm:text-base">✔</span>
+            <FiCheck className="text-white font-bold text-sm sm:text-base inline-block" aria-hidden="true" />
             <span>Call</span>
           </div>
 

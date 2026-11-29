@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/data/site";
+import { FiArrowUpRight } from "react-icons/fi";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -842,6 +843,7 @@ export default function HeroSection() {
             >
               <span className="relative z-10 flex items-center gap-1.5">
                 {SITE_CONFIG.primaryCta}
+                <FiArrowUpRight className="inline-block" aria-hidden="true" />
               </span>
               {/* Shine Sweep Overlay on Hover */}
               <span className="pointer-events-none absolute -inset-full bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
@@ -853,9 +855,7 @@ export default function HeroSection() {
               className="btn-secondary group text-sm sm:text-base py-3.5 px-8 justify-center backdrop-blur-md bg-white/[0.03] border border-white/15 hover:border-white/40 hover:bg-white/[0.07] hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all duration-300"
             >
               <span>Selected Work</span>
-              <span className="inline-block transition-transform duration-300 group-hover:translate-x-[3px] group-hover:-translate-y-[3px]">
-                ↗
-              </span>
+              <FiArrowUpRight className="inline-block transition-transform duration-300 group-hover:translate-x-[3px] group-hover:-translate-y-[3px]" aria-hidden="true" />
             </Link>
           </div>
 

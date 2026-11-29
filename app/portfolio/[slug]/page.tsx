@@ -1,6 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { FiArrowUpRight, FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { PORTFOLIO_PROJECTS } from "@/data/portfolio";
 import ContactCta from "@/components/contact/ContactCta";
 import type { Metadata } from "next";
@@ -62,7 +63,7 @@ export default async function ProjectDetailPage({
             href="/portfolio"
             className="inline-flex items-center gap-2 min-h-[44px] text-xs font-mono text-brand-muted hover:text-olive-highlight transition-colors mb-4 sm:mb-8"
           >
-            <span>←</span>
+            <FiArrowLeft className="inline-block" aria-hidden="true" />
             <span>BACK TO ARCHIVE</span>
           </Link>
 
@@ -202,9 +203,10 @@ export default async function ProjectDetailPage({
               <div className="mt-8 pt-6 border-t border-white/10">
                 <Link
                   href={`/contact?project=${project.slug}`}
-                  className="btn-primary w-full text-xs py-3 text-center justify-center"
+                  className="btn-primary w-full text-xs py-3 text-center justify-center inline-flex items-center gap-1.5"
                 >
-                  Request Similar Architecture ↗
+                  <span>Request Similar Architecture</span>
+                  <FiArrowUpRight className="inline-block" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -220,8 +222,9 @@ export default async function ProjectDetailPage({
               href={`/portfolio/${prevProject.slug}`}
               className="flex flex-col group text-left"
             >
-              <span className="text-[0.6875rem] font-mono text-brand-muted mb-1 group-hover:text-olive-highlight transition-colors">
-                ← PREVIOUS PROJECT
+              <span className="text-[0.6875rem] font-mono text-brand-muted mb-1 group-hover:text-olive-highlight transition-colors inline-flex items-center gap-1">
+                <FiArrowLeft className="inline-block" aria-hidden="true" />
+                <span>PREVIOUS PROJECT</span>
               </span>
               <span className="font-heading font-bold text-lg text-brand-text group-hover:text-olive-highlight transition-colors">
                 {prevProject.title}
@@ -232,8 +235,9 @@ export default async function ProjectDetailPage({
               href={`/portfolio/${nextProject.slug}`}
               className="flex flex-col group text-right ml-auto"
             >
-              <span className="text-[0.6875rem] font-mono text-brand-muted mb-1 group-hover:text-olive-highlight transition-colors">
-                NEXT PROJECT →
+              <span className="text-[0.6875rem] font-mono text-brand-muted mb-1 group-hover:text-olive-highlight transition-colors inline-flex items-center gap-1 justify-end">
+                <span>NEXT PROJECT</span>
+                <FiArrowRight className="inline-block" aria-hidden="true" />
               </span>
               <span className="font-heading font-bold text-lg text-brand-text group-hover:text-olive-highlight transition-colors">
                 {nextProject.title}

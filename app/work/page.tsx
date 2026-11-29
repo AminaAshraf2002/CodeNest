@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { FiArrowUpRight, FiArrowRight } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import PageHero from "@/components/hero/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -131,9 +132,7 @@ export default function AllWorkPage() {
                       <h2 className="font-heading font-semibold text-2xl sm:text-[1.625rem] text-[#f4f4ef] group-hover:text-white transition-colors tracking-tight">
                         {project.title}
                       </h2>
-                      <span className="text-xl text-[rgba(244,244,239,0.6)] group-hover:text-[#a3b834] group-hover:translate-x-[0.1875rem] group-hover:-translate-y-[0.1875rem] transition-all duration-200">
-                        ↗
-                      </span>
+                      <FiArrowUpRight className="text-xl text-[rgba(244,244,239,0.6)] group-hover:text-[#a3b834] group-hover:translate-x-[0.1875rem] group-hover:-translate-y-[0.1875rem] transition-all duration-200 inline-block" aria-hidden="true" />
                     </div>
 
                     {/* Two-Line Clamped Description */}
@@ -187,7 +186,7 @@ export default function AllWorkPage() {
             }}
           />
 
-          {/* Top-Left Bold Diagonal Arrow ↘ (Explicitly sized so it never expands) */}
+          {/* Top-Left Bold Diagonal Arrow (Explicitly sized so it never expands) */}
           <div className="relative z-10 mb-4 sm:mb-5 flex items-center">
             <svg
               width={26}
@@ -233,9 +232,7 @@ export default function AllWorkPage() {
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               <span className="font-light tracking-wide">Let&apos;s talk now</span>
-              <span className="text-sm transition-transform duration-300 group-hover:translate-x-1">
-                →
-              </span>
+              <FiArrowRight className="text-sm transition-transform duration-300 group-hover:translate-x-1 inline-block" aria-hidden="true" />
             </Link>
           </div>
 

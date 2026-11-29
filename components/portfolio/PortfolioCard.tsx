@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
+import { FiArrowUpRight } from "react-icons/fi";
 import { Project } from "@/data/portfolio";
 
 export default function PortfolioCard({ project }: { project: Project }) {
@@ -176,9 +177,7 @@ export default function PortfolioCard({ project }: { project: Project }) {
           </div>
           <h3 className="font-heading font-bold text-2xl text-brand-text group-hover:text-olive-highlight transition-colors flex items-center justify-between">
             <span>{project.title}</span>
-            <span className="text-base text-brand-muted group-hover:text-olive-highlight group-hover:translate-x-1 group-hover:-translate-y-1 transition-all">
-              ↗
-            </span>
+            <FiArrowUpRight className="text-base text-brand-muted group-hover:text-olive-highlight group-hover:translate-x-1 group-hover:-translate-y-1 transition-all inline-block" aria-hidden="true" />
           </h3>
           <p className="text-sm text-brand-muted mt-2 line-clamp-2 leading-relaxed">
             {project.summary}
@@ -199,9 +198,10 @@ export default function PortfolioCard({ project }: { project: Project }) {
 
         <Link
           href={`/portfolio/${project.slug}`}
-          className="btn-secondary w-full text-center text-xs justify-center py-2.5 mt-1"
+          className="btn-secondary w-full text-center text-xs justify-center py-2.5 mt-1 inline-flex items-center gap-1.5"
         >
-          Explore Case Study ↗
+          <span>Explore Case Study</span>
+          <FiArrowUpRight className="inline-block" aria-hidden="true" />
         </Link>
       </div>
     </div>

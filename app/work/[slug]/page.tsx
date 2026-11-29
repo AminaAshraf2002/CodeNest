@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { FiArrowUpRight, FiArrowRight, FiArrowLeft } from "react-icons/fi";
 import LaptopMockup from "@/components/work/LaptopMockup";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { barlowCondensed } from "@/lib/fonts";
@@ -74,7 +75,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             href="/work"
             className="inline-flex items-center gap-2 min-h-[44px] font-mono text-xs sm:text-sm text-[rgba(244,244,239,0.6)] hover:text-[#c4d84a] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a3b834] rounded-md px-1 py-0.5"
           >
-            <span>←</span>
+            <FiArrowLeft className="inline-block" aria-hidden="true" />
             <span>All projects</span>
           </Link>
         </div>
@@ -170,7 +171,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   }}
                 >
                   <span>Visit live site</span>
-                  <span className="text-base leading-none">↗</span>
+                  <FiArrowUpRight className="text-base leading-none inline-block" aria-hidden="true" />
                 </a>
               </div>
             )}
@@ -185,7 +186,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           >
             <span className="font-mono text-xs uppercase tracking-wider text-[#a3b834] mb-2 flex items-center gap-1.5">
               <span>Next project</span>
-              <span className="group-hover:translate-x-1 transition-transform">→</span>
+              <FiArrowRight className="group-hover:translate-x-1 transition-transform inline-block" aria-hidden="true" />
             </span>
             <span className="font-heading font-bold text-3xl sm:text-5xl text-[#f4f4ef] group-hover:text-[#c4d84a] transition-colors tracking-tight">
               {nextProject.title}
@@ -194,9 +195,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
           <Link
             href="/work"
-            className="font-mono text-xs sm:text-sm text-[rgba(244,244,239,0.6)] hover:text-[#c4d84a] transition-colors shrink-0 min-h-[44px] inline-flex items-center"
+            className="font-mono text-xs sm:text-sm text-[rgba(244,244,239,0.6)] hover:text-[#c4d84a] transition-colors shrink-0 min-h-[44px] inline-flex items-center gap-1"
           >
-            View all projects ↗
+            <span>View all projects</span>
+            <FiArrowUpRight className="inline-block" aria-hidden="true" />
           </Link>
         </div>
       </div>

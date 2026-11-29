@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { FiArrowUpRight } from "react-icons/fi";
 import AnimatedHeading from "@/components/animations/AnimatedHeading";
 
 export default function HomeAboutSection() {
@@ -43,7 +44,7 @@ export default function HomeAboutSection() {
             className="text-xs sm:text-sm font-mono text-olive-highlight hover:underline inline-flex items-center gap-1.5 shrink-0"
           >
             <span>Read full story</span>
-            <span>↗</span>
+            <FiArrowUpRight className="inline-block" aria-hidden="true" />
           </Link>
         </div>
 

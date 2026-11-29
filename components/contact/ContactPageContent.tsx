@@ -10,6 +10,7 @@ import {
   FaLocationDot,
   FaCheck,
 } from "react-icons/fa6";
+import { FiArrowUpRight, FiChevronDown } from "react-icons/fi";
 import { SITE_CONFIG } from "@/data/site";
 
 const FONT = { fontFamily: "'Outfit', sans-serif" } as const;
@@ -215,7 +216,7 @@ export default function ContactPageContent() {
                   style={FONT}
                 >
                   <span>Reach out</span>
-                  <span className="text-white/80 text-3xl sm:text-4xl">↗</span>
+                  <FiArrowUpRight className="text-white/80 text-3xl sm:text-4xl inline-block" aria-hidden="true" />
                 </h2>
 
                 <p className="[font-size:0.9rem] sm:text-base text-white/70 leading-relaxed mb-6 sm:mb-8 max-w-md font-sans">
@@ -394,8 +395,8 @@ export default function ContactPageContent() {
                     </select>
 
                     {/* Custom Down Arrow Icon */}
-                    <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/50 text-xs">
-                      ▼
+                    <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/50 text-xs flex items-center justify-center">
+                      <FiChevronDown aria-hidden="true" />
                     </div>
 
                     {errors.projectType && (

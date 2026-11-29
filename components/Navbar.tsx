@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { FiArrowUpRight } from "react-icons/fi";
 import { SITE_CONFIG } from "@/data/site";
 import Logo from "@/components/Logo";
 
@@ -88,31 +89,45 @@ export default function Navbar() {
             href="/contact"
             className="btn-primary whitespace-nowrap text-xs tracking-wide py-2.5 px-6 shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.35)]"
           >
-            {SITE_CONFIG.primaryCta}
+            {SITE_CONFIG.primaryCta} <FiArrowUpRight className="inline-block ml-1" aria-hidden="true" />
           </Link>
         </div>
 
         {/* Mobile & Tablet Hamburger Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 text-brand-text hover:text-olive-highlight focus:outline-none rounded-xl border border-white/10 bg-brand-surface/80 backdrop-blur-md cursor-pointer transition-colors"
-          aria-label={isOpen ? "Close Menu" : "Open Menu"}
+          className={`lg:hidden relative p-0 w-[44px] h-[44px] min-w-[44px] min-h-[44px] rounded-[14px] bg-[rgba(255,255,255,0.04)] border transition-[border-color] duration-300 ease-in-out cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a3c93a] focus-visible:outline-offset-2 motion-reduce:transition-none ${
+            isOpen
+              ? "border-[#a3c93a]"
+              : "border-[rgba(255,255,255,0.14)] hover:border-[#a3c93a]"
+          }`}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
         >
-          <div className="w-5 h-4 relative flex flex-col justify-between">
-            <span
-              className={`w-full h-0.5 bg-current transition-transform duration-300 ${isOpen ? "rotate-45 translate-y-1.5" : ""
-                }`}
-            />
-            <span
-              className={`w-full h-0.5 bg-current transition-opacity duration-300 ${isOpen ? "opacity-0" : ""
-                }`}
-            />
-            <span
-              className={`w-full h-0.5 bg-current transition-transform duration-300 ${isOpen ? "-rotate-45 -translate-y-2" : ""
-                }`}
-            />
-          </div>
+          {/* Line 1 */}
+          <span
+            className={`absolute right-[11px] h-[2px] rounded-[2px] transition-all duration-300 ease-in-out motion-reduce:transition-none ${
+              isOpen
+                ? "top-[21px] w-[22px] rotate-45 bg-[#a3c93a]"
+                : "top-[15px] w-[22px] bg-white"
+            }`}
+          />
+          {/* Line 2 */}
+          <span
+            className={`absolute right-[11px] top-[21px] h-[2px] rounded-[2px] transition-all duration-300 ease-in-out motion-reduce:transition-none ${
+              isOpen
+                ? "w-[22px] opacity-0 translate-x-[8px] bg-[#a3c93a]"
+                : "w-[14px] group-hover:w-[22px] bg-white opacity-100"
+            }`}
+          />
+          {/* Line 3 */}
+          <span
+            className={`absolute right-[11px] h-[2px] rounded-[2px] transition-all duration-300 ease-in-out motion-reduce:transition-none ${
+              isOpen
+                ? "top-[21px] w-[22px] -rotate-45 bg-[#a3c93a]"
+                : "top-[27px] w-[18px] group-hover:w-[22px] bg-white"
+            }`}
+          />
         </button>
       </div>
 
@@ -137,7 +152,7 @@ export default function Navbar() {
                   }`}
               >
                 <span>{link.label}</span>
-                <span className="text-sm text-white/40">↗</span>
+                <FiArrowUpRight className="text-sm text-white/40 inline-block shrink-0" aria-hidden="true" />
               </Link>
             );
           })}
@@ -149,7 +164,7 @@ export default function Navbar() {
             onClick={() => setIsOpen(false)}
             className="btn-primary w-full text-center py-3.5 text-sm justify-center shadow-lg shadow-olive-main/20 whitespace-nowrap min-h-[44px]"
           >
-            {SITE_CONFIG.primaryCta}
+            {SITE_CONFIG.primaryCta} <FiArrowUpRight className="inline-block ml-1" aria-hidden="true" />
           </Link>
           <div className="text-center font-mono text-[0.6875rem] text-white/40 pt-2">
             CodeNest Creative Technology &bull; India &amp; UAE

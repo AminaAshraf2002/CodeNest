@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { FiCheck, FiArrowUpRight } from "react-icons/fi";
 import { PRICING_PACKAGES, PRICING_NOTE } from "@/data/pricing";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -141,7 +142,7 @@ export default function PricingSection({ previewOnly = false }: { previewOnly?: 
                   <ul className="space-y-2 text-xs text-brand-text/90">
                     {pkg.features.map((feat, idx) => (
                       <li key={idx} className="flex items-start gap-2">
-                        <span className="text-olive-highlight font-mono mt-0.5">✓</span>
+                        <FiCheck className="text-olive-highlight mt-0.5 shrink-0 inline-block" aria-hidden="true" />
                         <span className="leading-snug">{feat}</span>
                       </li>
                     ))}
@@ -153,11 +154,12 @@ export default function PricingSection({ previewOnly = false }: { previewOnly?: 
               <div className="pt-4 border-t border-white/10">
                 <Link
                   href={`/contact?package=${pkg.id}&currency=${currency}`}
-                  className={`w-full text-center text-xs justify-center ${
+                  className={`w-full text-center text-xs justify-center inline-flex items-center gap-1.5 ${
                     isPopular ? "btn-primary py-3" : "btn-secondary py-3"
                   }`}
                 >
-                  Get a free quote ↗
+                  <span>Get a free quote</span>
+                  <FiArrowUpRight className="inline-block" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -199,7 +201,7 @@ export default function PricingSection({ previewOnly = false }: { previewOnly?: 
             className="text-xs font-mono text-olive-highlight hover:underline inline-flex items-center gap-1"
           >
             <span>View all packages and deliverables</span>
-            <span>↗</span>
+            <FiArrowUpRight className="inline-block" aria-hidden="true" />
           </Link>
         )}
       </div>
