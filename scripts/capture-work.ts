@@ -23,7 +23,7 @@ const TARGETS: ProjectTarget[] = [
   { slug: "l-studio-salons", url: "https://www.lstudiosalons.in/" },
   { slug: "miracle-feng-shui", url: "https://miracle-feng-shui.vercel.app/" },
   { slug: "mehra-designs", url: "https://mehra-designs.vercel.app/" },
-  { slug: "hair-studio", url: "https://hairstudio-gold.vercel.app/" },
+  { slug: "hair-studio", url: "https://hairstudiodeluxe.com/" },
   { slug: "lopaz-perfumes", url: "https://lopaz-perfumes.vercel.app/" },
   { slug: "kamath-ceramics", url: "https://kamath-ceramics.vercel.app/" },
 ];

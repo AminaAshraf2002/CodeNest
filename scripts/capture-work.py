@@ -65,7 +65,7 @@ TARGETS = [
     },
     {
         "slug": "hair-studio",
-        "url": "https://hairstudio-gold.vercel.app/",
+        "url": "https://hairstudiodeluxe.com/",
         "title": "HAIR STUDIO",
         "accent": (220, 180, 60),
         "bg": (11, 11, 11),

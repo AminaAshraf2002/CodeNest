@@ -215,7 +215,7 @@ export const PROJECTS: Project[] = [
     mobileImg: "/work/hair-studio-mobile.png",
     mobileImage: "/work/hair-studio-mobile.png",
     link: "/work/hair-studio",
-    liveUrl: "https://hairstudio-gold.vercel.app/",
+    liveUrl: "https://hairstudiodeluxe.com/",
   },
   {
     slug: "lopaz-perfumes",
