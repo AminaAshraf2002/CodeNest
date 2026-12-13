@@ -15,7 +15,7 @@ const TARGETS: ProjectTarget[] = [
   { slug: "ecoglow", url: "https://ecoglow.ae/" },
   {
     slug: "alliecouture",
-    url: "https://alliecouture-sfyxhd71.myshopify.com/password",
+    url: "https://alliecouture.myshopify.com/",
     isShopifyPassword: true,
     password: "allie2026",
   },

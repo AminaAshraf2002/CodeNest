@@ -110,7 +110,7 @@ export const PROJECTS: Project[] = [
     mobileImg: "/work/alliecouture-mobile.png",
     mobileImage: "/work/alliecouture-mobile.png",
     link: "/work/allie-couture",
-    liveUrl: "https://alliecouture-sfyxhd71.myshopify.com/password",
+    liveUrl: "https://alliecouture.myshopify.com/",
   },
   {
     slug: "lanspice",

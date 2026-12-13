@@ -29,7 +29,7 @@ TARGETS = [
     },
     {
         "slug": "alliecouture",
-        "url": "https://alliecouture-sfyxhd71.myshopify.com/password",
+        "url": "https://alliecouture.myshopify.com/",
         "password": "allie2026",
         "title": "ALLIE COUTURE",
         "accent": (212, 175, 55),
